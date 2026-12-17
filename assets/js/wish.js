@@ -155,14 +155,70 @@ Only recommend books that really exist.`, { modelTier: "default" });
   }
 
   /* ───────── Имэйл (зөвхөн ENCOMPASS баг харна) ───────── */
-  async function saveRemote(w) {
+  // config.js-д wishApi байвал Supabase функц руу илгээнэ (баталгаажуулах имэйл очно); үгүй бол claude.ai-ийн өгөгдлийн сан руу.
+  const API = () => String((window.ENC_CONFIG && window.ENC_CONFIG.wishApi) || "").replace(/\/+$/, "");
+  async function post(path, body) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const r = await fetch(API() + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal });
+      let data = null; try { data = await r.json(); } catch (e) {}
+      return { status: r.status, data: data || {} };
+    } finally { clearTimeout(timer); }
+  }
+  async function saveRemote(w, hp) {
+    if (API()) {
+      const r = await post("/subscribe", { email: w.email, wish: w.wish, blocker: w.top, pref: w.pref, books: !!w.booksOn, lang: w.lang,
+        msgs: { want: w.msgs.want, could: w.msgs.could, todo: w.msgs.todo }, bookList: w.books || [], website: hp || "" });
+      return r.status === 200 && r.data.ok ? "sent" : r.status === 429 ? "busy" : "local";
+    }
     const [db, user] = await Promise.all([use("db"), use("user")]);
-    if (!db || !user) return false;
-    const uid = await user.id(); if (!uid) return false;
-    if ((await user.can("data.write")) === false) return false;
+    if (!db || !user) return "local";
+    const uid = await user.id(); if (!uid) return "local";
+    if ((await user.can("data.write")) === false) return "local";
     await db.doc("wishes/" + uid).set({ email: w.email, wish: w.wish, blocker: w.top, pref: w.pref, books: !!w.booksOn, lang: w.lang,
       created: new Date(w.created).toISOString(), msgs: { want: w.msgs.want, could: w.msgs.could, todo: w.msgs.todo }, bookList: w.books || [] });
-    return true;
+    return "team";
+  }
+
+  /* ───────── Имэйл дэх холбоос: баталгаажуулах / зогсоох ───────── */
+  // Холбоос дарахад шууд биш, товч дарсны дараа л хүсэлт илгээнэ (имэйлийн шүүлтүүр холбоосыг өөрөө нээдэг).
+  let link = null;
+  (() => {
+    const q = new URLSearchParams(location.search), kind = q.get("wish"), t = q.get("t");
+    if ((kind === "confirm" || kind === "stop") && t) {
+      link = { kind, t, state: "ready" };
+      try { history.replaceState(null, "", location.pathname + (location.hash || "#wish")); } catch (e) {}
+    }
+  })();
+  const LINK = {
+    confirm: { title: ["Сануулгаа эхлүүлэх үү?", "Start your reminders?"], body: ["Товч дээр дарвал маргаашаас эхлэн өглөө бүр 8:00-д имэйл ирнэ.", "Tap the button and an email will arrive every morning at 8:00, starting tomorrow."],
+      btn: ["Сануулгаа эхлүүлэх", "Start my reminders"], ok: ["Баталгаажлаа! Маргааш өглөө 8:00-д анхны сануулга ирнэ. ✨", "You're in! Your first reminder arrives tomorrow at 8:00. ✨"],
+      gone: ["Энэ холбоос аль хэдийн ашиглагдсан, эсвэл 48 цагийн хугацаа нь дууссан байна. Хүслээ дахин хүсээд шинэ холбоос аваарай.", "This link was already used or has expired (after 48 hours). Make your wish again to get a new link."] },
+    stop: { title: ["Сануулгаа зогсоох уу?", "Stop your reminders?"], body: ["Зогсоовол таны хүсэл, имэйлийг жагсаалтаас устгана.", "Stopping deletes your wish and email from our list."],
+      btn: ["Сануулгыг зогсоох", "Stop my reminders"], ok: ["Зогслоо. Таны хүсэл, имэйлийг устгалаа.", "Done. Your wish and email have been deleted."], gone: ["", ""] },
+    err: ["Одоохондоо холбогдож чадсангүй. Түр хүлээгээд дахин оролдоорой.", "We couldn't reach the server. Wait a moment and try again."],
+    off: ["Имэйл сануулга энэ хуудсанд тохируулагдаагүй байна.", "Email reminders aren't set up on this page."]
+  };
+  function renderLink() {
+    const root = $("wish-app"); if (!root) return;
+    let box = $("wish-link");
+    if (!link) { if (box) box.remove(); return; }
+    if (!box) { box = Object.assign(document.createElement("div"), { id: "wish-link", className: "wish-link glass" }); box.setAttribute("role", "status"); root.parentNode.insertBefore(box, root); }
+    const k = lang() === "en" ? 1 : 0, L = LINK[link.kind], s = link.state;
+    const text = !API() ? LINK.off[k] : s === "ok" ? L.ok[k] : s === "gone" ? L.gone[k] : s === "err" ? LINK.err[k] : L.body[k];
+    const showBtn = API() && (s === "ready" || s === "err" || s === "busy");
+    box.innerHTML = `<h3>${esc(L.title[k])}</h3><p>${esc(text)}</p>
+      <p class="wish-row">${showBtn ? `<button class="btn${link.kind === "confirm" ? " hot" : ""}" type="button" id="wish-link-go"${s === "busy" ? " disabled" : ""}>${esc(s === "busy" ? T("Түр хүлээнэ үү…", "One moment…") : L.btn[k])}</button>` : ""}
+      ${s === "ready" || s === "busy" ? "" : `<button class="btn ghost small" type="button" id="wish-link-x">${esc(T("Хаах", "Close"))}</button>`}</p>`;
+    const go = $("wish-link-go"); if (go) go.addEventListener("click", linkGo);
+    const x = $("wish-link-x"); if (x) x.addEventListener("click", () => { link = null; renderLink(); });
+  }
+  async function linkGo() {
+    link.state = "busy"; renderLink();
+    let r = null; try { r = await post(link.kind === "confirm" ? "/confirm" : "/unsubscribe", { t: link.t }); } catch (e) { r = null; }
+    link.state = r && r.status === 200 && r.data.ok ? "ok" : r && (r.status === 404 || r.status === 400) ? "gone" : "err";
+    if (link.state === "ok" && link.kind === "stop") { const w = load(); if (w && w.emailState) { delete w.emailState; save(w); } }
+    renderLink();
   }
 
   /* ───────── Дэлгэц ───────── */
@@ -228,6 +284,7 @@ Only recommend books that really exist.`, { modelTier: "default" });
           <label class="check"><input type="checkbox" name="books" checked> <span>${esc(T("Номын санал ч бас илгээгээрэй", "Also send me book recommendations"))}</span></label>
           <label class="wish-email"><span>${esc(T("Имэйл (заавал биш)", "Email (optional)"))}</span><input type="email" name="email" maxlength="200" autocomplete="email" placeholder="name@example.com"></label>
           <label class="check small"><input type="checkbox" name="consent"> <span>${esc(T("Миний имэйл, хүслийг ENCOMPASS баг сануулга илгээхэд ашиглахыг зөвшөөрч байна. Үүнийг зөвхөн баг харна.", "I agree that the ENCOMPASS team may use my email and wish to send me reminders. Only the team can see them."))}</span></label>
+          <label class="wish-hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="wish-row"><button class="btn" type="submit">${esc(T("Хүслээ хадгалах", "Save my wish"))} ✨</button><span id="wish-msg" role="status"></span></div>
         </form></div>`;
       $("wish-prefs").addEventListener("submit", finish);
@@ -251,7 +308,9 @@ Only recommend books that really exist.`, { modelTier: "default" });
   }
   const PREF_HINT = { mix: ["Өдөр бүр ээлжилнэ: хүсэл → ирээдүй → хийх зүйл", "Rotates daily: your wish → your future → today's task"], want: ["Хүслээ, яагаад чухлыг нь сануулна", "Reminds you what you wish for and why"],
     could: ["Биелсэн өдрөө төсөөлөхөд тусална", "Helps you picture life once it comes true"], todo: ["Өдөр бүр нэг жижиг даалгавар", "One small task each day"] };
-  const EMAIL_STATE = { team: ["Имэйлийг тань ENCOMPASS багт хүргэлээ.", "Your email was passed to the ENCOMPASS team."], local: ["Имэйлийг тань энд хадгалж чадсангүй. Календарийн сануулгыг ашиглаарай.", "We couldn't save your email here. Use the calendar reminders instead."] };
+  const EMAIL_STATE = { team: ["Имэйлийг тань ENCOMPASS багт хүргэлээ.", "Your email was passed to the ENCOMPASS team."],
+    sent: ["Имэйлээ шалгаад, баталгаажуулах холбоос дээр дарна уу (48 цагийн дотор). Тэгвэл өглөө бүр 8:00-д сануулга ирнэ. Spam хавтсаа ч шалгаарай.", "Check your inbox and tap the confirmation link within 48 hours. Then a reminder arrives every morning at 8:00. Check your spam folder too."],
+    busy: ["Яг одоо олон хүсэлт ирсэн байна. Хэсэг хугацааны дараа дахин оролдоорой, эсвэл календарийн сануулгыг ашиглаарай.", "Lots of wishes are arriving right now. Try again later, or use the calendar reminders."], local: ["Имэйлийг тань энд хадгалж чадсангүй. Календарийн сануулгыг ашиглаарай.", "We couldn't save your email here. Use the calendar reminders instead."] };
   function fit() {
     const s = document.querySelector("#coin .coin-back span"); if (!s) return;
     const n = (s.textContent || "").length; s.style.fontSize = n > 80 ? "0.78em" : n > 45 ? "0.95em" : n > 20 ? "1.15em" : "1.4em";
@@ -307,12 +366,13 @@ Only recommend books that really exist.`, { modelTier: "default" });
     f.querySelector("button[type=submit]").disabled = true;
     if (email) {
       msg.textContent = T("Хадгалж байна…", "Saving…");
-      let ok = false; try { ok = await saveRemote({ ...w, email }); } catch (err) { ok = false; }
-      w.emailState = ok ? "team" : "local";
+      let state = "local"; try { state = await saveRemote({ ...w, email }, f.website ? f.website.value : ""); } catch (err) { state = "local"; }
+      w.emailState = state;
     }
     save(w); st.saved = w; st.step = "done"; render();
     $("wish-app").scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  window.renderWish = render;
+  window.renderWish = () => { renderLink(); render(); };
+  renderLink();
   render();
 })();

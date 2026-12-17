@@ -22,6 +22,7 @@ A static website (no build step) for the ENCOMPASS youth council. Open `index.ht
 ## Файлууд / Files
 ```
 index.html                  Бүтэц + монгол текст
+assets/js/config.js         Тохиргоо: имэйл сануулгын функцийн хаяг (wishApi)
 assets/css/style.css        Загвар
 assets/js/i18n.js           Англи орчуулга (data-t түлхүүрээр) + жижиг UI үгс
 assets/js/quotes.js         Өдрийн урам: 30 ишлэл (QUOTES_START = эхлэх өдөр)
@@ -36,6 +37,7 @@ assets/js/main.js           Таб, хэл, горим, одод, шүүлтүү
 assets/js/roamer.js         Алхаж буй үнэг
 assets/img/fox/             Үнэгний зурагнууд (өдөр бүр солигдоно)
 assets/img/wish/            Худаг, зоос
+supabase/                   Имэйл сануулга: өгөгдлийн сан, өдөр бүрийн ажил, Edge Function (EMAIL-SETUP.md-г үз)
 ```
 
 ## Түгээмэл засвар / Common edits
@@ -54,9 +56,9 @@ Some features use claude.ai's artifact services when the site runs there, and fa
 |---|---|---|
 | Star ratings, visitor suggestions | Shared between visitors | Saved on each device only |
 | "Picked for your answer" | Claude with web search | Open Library + OpenAlex search |
-| Wishing well email sign-up | Saved privately for the team | Not saved — calendar reminders only |
+| Wishing well email sign-up | Saved privately for the team | Daily reminder emails once `wishApi` is set in `config.js`; otherwise calendar reminders only |
 
-Automatic reminder emails need a backend (planned: Supabase + an email service).
+Daily reminder emails run on Supabase + Resend (or Brevo). Setup, step by step: **[EMAIL-SETUP.md](EMAIL-SETUP.md)**.
 
 ## Нийтлэх / Publishing
 GitHub Pages: repo → Settings → Pages → `main` branch, `/ (root)`.

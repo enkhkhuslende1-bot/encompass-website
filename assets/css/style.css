@@ -742,3 +742,10 @@ body{font-family:var(--sans);font-size:17px;line-height:1.62}
 .wish-books small{display:block;color:var(--muted)}.wish-books p{margin:6px 0 0;font-size:15px}
 .wish-again{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:900px){.wish-done-top{grid-template-columns:1fr}}
+
+/* Wishing well: email confirm / stop links */
+.wish-link{max-width:640px;margin:0 auto 22px;padding:22px 24px;border-radius:18px;text-align:center}
+.wish-link h3{margin:0 0 8px}
+.wish-link p{margin:0 0 12px}
+.wish-link .wish-row{justify-content:center;gap:10px;flex-wrap:wrap;margin:0}
+.wish-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
