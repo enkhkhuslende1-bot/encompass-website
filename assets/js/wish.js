@@ -133,11 +133,13 @@ Only recommend books that really exist.`, { modelTier: "default" });
       const ds = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T080000`;
       const de = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T081500`;
       const m = messageFor(w, start + i), label = TYPE_LABEL[m.type][lang() === "en" ? 1 : 0];
-      let desc = m.text + "\n\n" + T("Таны хүсэл: ", "Your wish: ") + w.wish;
+      const rd = window.Reading.reading(w, localDate(d), lang());
+      let desc = (rd.sign ? rd.sign + "\n\n" : "") + T("Хий: ", "Do: ") + rd.dos.join(", ") + "\n" + T("Бүү хий: ", "Don't: ") + rd.donts.join(", ") +
+        "\n\n" + label + ": " + m.text + "\n\n" + T("Таны хүсэл: ", "Your wish: ") + w.wish;
       if (w.booksOn && w.books && w.books.length && i % 7 === 6) { const b = w.books[Math.floor(i / 7) % w.books.length]; desc += "\n\n" + T("Энэ долоо хоногийн ном: ", "Book of the week: ") + b.title + (b.by ? " — " + b.by : ""); }
       lines.push("BEGIN:VEVENT", `UID:wish-${w.created}-${i}@encompass`, `DTSTAMP:${stamp}`, `DTSTART:${ds}`, `DTEND:${de}`,
-        fold("SUMMARY:" + escI("✨ " + label + ": " + m.text.slice(0, 90))), fold("DESCRIPTION:" + escI(desc)),
-        "BEGIN:VALARM", "ACTION:DISPLAY", fold("DESCRIPTION:" + escI(m.text.slice(0, 120))), "TRIGGER:PT0M", "END:VALARM", "END:VEVENT");
+        fold("SUMMARY:" + escI("✨ " + rd.head)), fold("DESCRIPTION:" + escI(desc)),
+        "BEGIN:VALARM", "ACTION:DISPLAY", fold("DESCRIPTION:" + escI(rd.head)), "TRIGGER:PT0M", "END:VALARM", "END:VEVENT");
     }
     lines.push("END:VCALENDAR");
     return lines.join("\r\n") + "\r\n";
@@ -167,7 +169,10 @@ Only recommend books that really exist.`, { modelTier: "default" });
   }
   async function saveRemote(w, hp) {
     if (API()) {
+      const R = window.Reading, base = R.ubDate(w.created), days = [];
+      for (let i = 1; i <= 31; i++) { const rd = R.reading(w, R.addDays(base, i), w.lang), m = messageFor(w, i); days.push({ ...rd, type: m.type, text: m.text }); }
       const r = await post("/subscribe", { email: w.email, wish: w.wish, blocker: w.top, pref: w.pref, books: !!w.booksOn, lang: w.lang,
+        signs: R.label(w, w.lang), days,
         msgs: { want: w.msgs.want, could: w.msgs.could, todo: w.msgs.todo }, bookList: w.books || [], website: hp || "" });
       return r.status === 200 && r.data.ok ? "sent" : r.status === 429 ? "busy" : "local";
     }
@@ -232,11 +237,54 @@ Only recommend books that really exist.`, { modelTier: "default" });
     </div>`;
   }
   function todayCard(w) {
-    const m = messageFor(w, dayIdx(w));
-    return `<article class="wish-today glass"><small>${esc(T("Өнөөдрийн сануулга", "Today's reminder"))} · ${esc(TYPE_LABEL[m.type][lang() === "en" ? 1 : 0])}</small>
-      <p class="wish-today-msg">${esc(m.text)}</p><p class="wish-today-wish">${esc(T("Таны хүсэл: ", "Your wish: "))}<b>${esc(w.wish)}</b></p></article>`;
+    const k = lang() === "en" ? 1 : 0, today = localDate(), m = messageFor(w, dayIdx(w)), rd = window.Reading.reading(w, today, lang());
+    const signs = window.Reading.label(w, lang()), done = (w.done || []).includes(today), n = streak(w);
+    const dots = Array.from({ length: 7 }, (_, i) => { const d = localDate(new Date(Date.now() - (6 - i) * 864e5)); return `<i class="${(w.done || []).includes(d) ? "on" : ""}${i === 6 ? " now" : ""}"></i>`; }).join("");
+    return `<article class="wish-today glass" id="wish-today">
+      <div class="rd-top"><small>${esc(T("Өнөөдөр чамд", "Today for you"))}</small>${signs ? `<span class="rd-signs">${esc(signs)}</span>` : ""}</div>
+      <p class="wish-today-msg">${esc(rd.head)}</p>
+      ${rd.sign ? `<p class="rd-sign">${esc(rd.sign)}</p>` : ""}
+      <ul class="rd-areas">${rd.areas.map(a => `<li class="lv${a.lv}"><b>${esc(a.name)}</b><span>${esc(a.level)}</span></li>`).join("")}</ul>
+      <div class="rd-dd"><div><h4>${esc(T("Хий", "Do"))}</h4><ul>${rd.dos.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div><h4>${esc(T("Бүү хий", "Don't"))}</h4><ul>${rd.donts.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
+      <div class="rd-wish"><small>${esc(TYPE_LABEL[m.type][k])}</small><p>${esc(m.text)}</p><p class="wish-today-wish">${esc(T("Таны хүсэл: ", "Your wish: "))}<b>${esc(w.wish)}</b></p></div>
+      <div class="rd-streak"><button class="btn small${done ? " is-done" : " hot"}" type="button" id="wish-did" aria-pressed="${done}">${done ? "✓ " + esc(T("Өнөөдөр хийлээ", "Done for today")) : esc(T("Өнөөдрийн алхмаа хийлээ", "I did today's step"))}</button>
+        <span class="rd-dots" aria-hidden="true">${dots}</span><b>${n ? esc(T(`${n} өдөр дараалан 🔥`, `${n}-day streak 🔥`)) : esc(T("Цуваагаа эхлүүл", "Start your streak"))}</b></div>
+    </article>`;
   }
-  function render() {
+  function localDate(d = new Date()) { const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }
+  function streak(w) {
+    const set = new Set(w.done || []); let n = 0, t = Date.now();
+    if (!set.has(localDate(new Date(t)))) t -= 864e5; // today not ticked yet: count up to yesterday
+    while (set.has(localDate(new Date(t)))) { n++; t -= 864e5; }
+    return n;
+  }
+  // Төрсөн өдөр → орд, жилийн амьтан. Төрсөн өдрийг зөвхөн энэ төхөөрөмж дээр хадгална.
+  function signFields(bday, year) {
+    return `<div class="wish-signs"><label class="wish-email"><span>${esc(T("Төрсөн өдөр (өдрийн уншлагад)", "Birthday (for your daily reading)"))}</span>
+        <input type="date" name="bday" min="1950-01-01" max="${localDate()}" value="${esc(bday || "")}"></label>
+      <label class="wish-email" data-yr hidden><span>${esc(T("Жилийн амьтан", "Year animal"))}</span><select name="byear"></select></label>
+      <p class="wish-small" data-chip></p></div>`;
+  }
+  function wireSigns(f, year) {
+    const inp = f.bday, sel = f.byear, wrap = f.querySelector("[data-yr]"), chip = f.querySelector("[data-chip]"), R = window.Reading;
+    const upd = keep => {
+      const p = R.profileFrom(inp.value);
+      if (!p) { wrap.hidden = true; chip.textContent = T("Заавал биш. Зөвхөн орд, жилийн амьтныг тань ашиглана.", "Optional. Only your sign and year animal are used."); return; }
+      const opts = [p.year]; if (p.earlyYear) opts.push(p.year - 1);
+      const cur = keep && opts.includes(+sel.value) ? +sel.value : (year && opts.includes(year) ? year : p.year);
+      sel.innerHTML = opts.map((y, i) => `<option value="${y}"${y === cur ? " selected" : ""}>${esc(R.yearName(y, lang()))}${lang() === "en" ? " year" : " жил"}${i ? esc(T(" (Цагаан сараас өмнө төрсөн бол)", " (if born before Tsagaan Sar)")) : ""}</option>`).join("");
+      wrap.hidden = opts.length < 2;
+      chip.textContent = R.label({ sun: p.sun, year: cur }, lang());
+    };
+    inp.addEventListener("change", () => upd(false)); inp.addEventListener("input", () => upd(false)); sel.addEventListener("change", () => upd(true));
+    upd(true);
+  }
+  function readSigns(f) {
+    const p = window.Reading.profileFrom(f.bday.value);
+    return p ? { bday: f.bday.value, sun: p.sun, year: +(f.byear.value || p.year) } : { bday: "", sun: "", year: 0 };
+  }
+  let render = function () {
     const root = $("wish-app"); if (!root) return;
     const saved = load();
     if (st.step === "write" && saved && !st.fresh) { st.step = "done"; st.saved = saved; }
@@ -281,13 +329,14 @@ Only recommend books that really exist.`, { modelTier: "default" });
         <form class="wish-prefs glass" id="wish-prefs">
           <h3>${esc(T("Ямар сануулга авмаар байна?", "Which reminders would you like?"))}</h3>
           <div class="wish-choices">${["mix", "want", "could", "todo"].map(t => `<label class="wish-choice"><input type="radio" name="pref" value="${t}"${t === "mix" ? " checked" : ""}><span><b>${esc(TYPE_LABEL[t][k])}</b><small>${esc(PREF_HINT[t][k])}</small></span></label>`).join("")}</div>
+          ${signFields(st.bday, st.byear)}
           <label class="check"><input type="checkbox" name="books" checked> <span>${esc(T("Номын санал ч бас илгээгээрэй", "Also send me book recommendations"))}</span></label>
           <label class="wish-email"><span>${esc(T("Имэйл (заавал биш)", "Email (optional)"))}</span><input type="email" name="email" maxlength="200" autocomplete="email" placeholder="name@example.com"></label>
           <label class="check small"><input type="checkbox" name="consent"> <span>${esc(T("Миний имэйл, хүслийг ENCOMPASS баг сануулга илгээхэд ашиглахыг зөвшөөрч байна. Үүнийг зөвхөн баг харна.", "I agree that the ENCOMPASS team may use my email and wish to send me reminders. Only the team can see them."))}</span></label>
           <label class="wish-hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="wish-row"><button class="btn" type="submit">${esc(T("Хүслээ хадгалах", "Save my wish"))} ✨</button><span id="wish-msg" role="status"></span></div>
         </form></div>`;
-      $("wish-prefs").addEventListener("submit", finish);
+      $("wish-prefs").addEventListener("submit", finish); wireSigns($("wish-prefs"), st.byear);
       return;
     }
     if (st.step === "done") {
@@ -298,11 +347,20 @@ Only recommend books that really exist.`, { modelTier: "default" });
           <div class="wish-cal glass"><h3>${esc(T("Өдөр бүр сануулга ав", "Get a reminder every day"))}</h3>
             <p>${esc(T("Дараагийн 30 хоногийн сануулгыг (өглөө бүр 8:00) утас, компьютерийнхоо календарьт нэмээрэй.", "Add the next 30 days of reminders (8:00 every morning) to your phone or computer calendar."))}</p>
             <button class="btn" type="button" id="wish-ics">${esc(T("Календарьт нэмэх", "Add to my calendar"))} 📅</button><p class="wish-small" id="wish-ics-msg" role="status"></p>
-            ${w.emailState ? `<p class="wish-small">${esc(EMAIL_STATE[w.emailState][k])}</p>` : ""}</div></div>
+            ${w.emailState ? `<p class="wish-small">${esc(EMAIL_STATE[w.emailState][k])}</p>` : ""}
+            <details class="wish-signs-edit"${w.sun ? "" : " open"}><summary>${esc(w.sun ? T("Миний орд", "My signs") : T("Төрсөн өдрөө нэмж уншлагаа хувийн болго", "Add your birthday for a personal reading"))}</summary>
+              <form id="wish-signs-form">${signFields(w.bday, w.year)}<button class="btn small" type="submit">${esc(T("Хадгалах", "Save"))}</button></form></details></div></div>
         ${w.booksOn && w.books && w.books.length ? `<div class="wish-books"><h3>${esc(T("Чамд зориулсан ном", "Books for your wish"))}</h3><ul>${w.books.map(b => `<li class="glass"><a href="https://openlibrary.org/search?q=${encodeURIComponent(b.title + " " + (b.by || ""))}" target="_blank" rel="noopener"><b>${esc(b.title)}</b> ↗</a>${b.by ? `<small>${esc(b.by)}</small>` : ""}${b.why ? `<p>${esc(b.why)}</p>` : ""}</li>`).join("")}</ul></div>` : ""}
         <p class="wish-again"><button class="btn ghost small" type="button" id="wish-new">${esc(T("Шинэ хүсэл хүсэх", "Make a new wish"))}</button> <a class="btn ghost small" href="#path">${esc(T("Замаа олох", "Find your path"))} →</a></p>
       </div>`;
       $("wish-ics").addEventListener("click", () => downloadIcs(w, $("wish-ics-msg")));
+      $("wish-did").addEventListener("click", () => {
+        const t = localDate(), d = new Set(w.done || []); d.has(t) ? d.delete(t) : d.add(t);
+        w.done = [...d].sort().slice(-400); save(w); st.saved = w; render();
+        const b = $("wish-did"); if (b) b.focus({ preventScroll: true });
+      });
+      const sf = $("wish-signs-form"); wireSigns(sf, w.year);
+      sf.addEventListener("submit", e => { e.preventDefault(); Object.assign(w, readSigns(sf)); save(w); st.saved = w; render(); });
       $("wish-new").addEventListener("click", () => { st = { step: "write", wish: "", qi: 0, scores: {}, when: "", top: "", msgs: null, aiState: "idle", fresh: true }; render(); });
     }
   }
@@ -354,6 +412,7 @@ Only recommend books that really exist.`, { modelTier: "default" });
     const f = $("wish-prefs"); if (!f) return;
     f.querySelectorAll("[name=pref]").forEach(r => r.checked = r.value === fd.get("pref"));
     f.books.checked = fd.get("books") === "on"; f.email.value = fd.get("email") || ""; f.consent.checked = fd.get("consent") === "on";
+    f.bday.value = fd.get("bday") || ""; wireSigns(f, +fd.get("byear") || 0);
   }
   async function finish(e) {
     e.preventDefault();
@@ -361,7 +420,7 @@ Only recommend books that really exist.`, { modelTier: "default" });
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = T("Имэйл хаяг буруу байна.", "That email doesn't look right."); return; }
     if (email && !f.consent.checked) { msg.textContent = T("Имэйлээр сануулга авахын тулд зөвшөөрлийн нүдийг чагтална уу.", "Tick the consent box to get email reminders."); return; }
     const m = st.msgs || tplMsgs(st.wish, st.top);
-    const w = { wish: st.wish, top: st.top, when: st.when, pref: f.pref.value, booksOn: f.books.checked, lang: lang(), created: Date.now(),
+    const w = { wish: st.wish, top: st.top, when: st.when, pref: f.pref.value, booksOn: f.books.checked, lang: lang(), created: Date.now(), ...readSigns(f), done: [],
       msgs: { want: m.want, could: m.could, todo: m.todo }, books: m.books && m.books.length ? m.books : pathBooks(st.wish) };
     f.querySelector("button[type=submit]").disabled = true;
     if (email) {
@@ -372,6 +431,20 @@ Only recommend books that really exist.`, { modelTier: "default" });
     save(w); st.saved = w; st.step = "done"; render();
     $("wish-app").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  // Нүүр хуудасны "Өнөөдөр чамд" мөр
+  function renderTeaser() {
+    const el = $("today-teaser"); if (!el) return;
+    const w = load();
+    if (!w) {
+      el.innerHTML = `<small>${esc(T("Өдрийн уншлага", "Your daily reading"))}</small><b>${esc(T("Хүслээ худагт шидээд өдөр бүр зөвхөн чамд зориулсан уншлага, сануулга аваарай.", "Toss a wish into the well and get a reading made just for you, every day."))}</b><span>${esc(T("Худаг руу", "To the well"))} →</span>`;
+      return;
+    }
+    const rd = window.Reading.reading(w, localDate(), lang()), signs = window.Reading.label(w, lang()), n = streak(w), done = (w.done || []).includes(localDate());
+    el.innerHTML = `<small>${esc(T("Өнөөдөр чамд", "Today for you"))}${signs ? " · " + esc(signs) : ""}</small><b>${esc(rd.head)}</b>
+      <span>${done ? "✓ " + esc(T("Өнөөдөр хийлээ", "Done today")) : esc(T("Уншлагаа нээх", "Open your reading"))}${n ? ` · ${esc(T(`${n} өдөр дараалан`, `${n}-day streak`))} 🔥` : ""} →</span>`;
+  }
+  const _render = render;
+  render = function () { _render(); renderTeaser(); };
   window.renderWish = () => { renderLink(); render(); };
   renderLink();
   render();

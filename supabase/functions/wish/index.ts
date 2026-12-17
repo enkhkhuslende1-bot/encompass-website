@@ -29,11 +29,12 @@ const fnUrl = () => dbUrl() + "/functions/v1/wish";
 const origins = () => env("ALLOWED_ORIGINS", new URL(siteUrl()).origin).split(",").map(s => s.trim().replace(/\/+$/, "")).filter(Boolean);
 
 type Book = { title: string; by: string; why: string };
+type Day = { date: string; head: string; sign: string; dos: string[]; donts: string[]; areas: { name: string; level: string; lv: number }[]; type: string; text: string };
 type Body = { email?: unknown; wish?: unknown; lang?: unknown; blocker?: unknown; pref?: unknown; books?: unknown; website?: unknown;
-  msgs?: { want?: unknown; could?: unknown; todo?: unknown }; bookList?: unknown };
+  msgs?: { want?: unknown; could?: unknown; todo?: unknown }; bookList?: unknown; signs?: unknown; days?: unknown };
 type Row = {
   id: string; email: string; lang: "mn" | "en"; wish: string; blocker: string; pref: "want" | "could" | "todo" | "mix";
-  books_on: boolean; msgs: { want: string[]; could: string[]; todo: string[] }; book_list: Book[];
+  books_on: boolean; msgs: { want: string[]; could: string[]; todo: string[] }; book_list: Book[]; signs: string | null; days: Day[] | null;
   confirm_token: string | null; unsub_token: string; created_at: string; confirmed_at: string | null;
   last_sent_on: string | null; sent_count: number;
 };
@@ -116,6 +117,7 @@ const L = {
   head: ["ENCOMPASS · ХҮСЛИЙН ХУДАГ", "ENCOMPASS · WISHING WELL"],
   type: { want: ["Чиний хүсэл", "What you want"], could: ["Чамд юу бий болох вэ", "What you could have"], todo: ["Өнөөдөр хийх зүйл", "What to do today"] },
   yourWish: ["Таны хүсэл", "Your wish"],
+  do: ["Хий", "Do"], dont: ["Бүү хий", "Don't"],
   book: ["Энэ долоо хоногийн ном", "Book of the week"],
   open: ["Хүслийн худгийг нээх", "Open the Wishing Well"],
   count: (n: number) => [`${DAYS} сануулгын ${n}-р нь.`, `Reminder ${n} of ${DAYS}.`],
@@ -165,20 +167,36 @@ export function confirmEmail(r: Row) {
     text: `${L.cBody[i]}\n\n${L.cButton[i]}: ${link}\n\n${L.cIgnore[i]}\n`,
   };
 }
-export function dailyEmail(r: Row, d: number) {
-  const i = k(r), m = messageFor(r, d), label = L.type[m.type][i];
+const lvColor = ["#11865a", "#444444", "#d7222a"];
+function readingHtml(day: Day) {
+  const cell = (a: Day["areas"][number]) => `<td style="padding:8px 10px;border:1px solid #e3e3dc;border-radius:10px;font:12px/1.4 Arial,Helvetica,sans-serif;color:#666666">${esc(a.name)}<br><b style="font-size:14px;color:${lvColor[a.lv] || "#444444"}">${esc(a.level)}</b></td>`;
+  return `${day.sign ? `<p style="margin:12px 0 0;font:15px/1.5 Arial,Helvetica,sans-serif;color:#222222">${esc(day.sign)}</p>` : ""}
+${day.areas.length ? `<table role="presentation" cellpadding="0" cellspacing="6" style="margin:14px -6px 0"><tr>${day.areas.map(cell).join("")}</tr></table>` : ""}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;font:14px/1.6 Arial,Helvetica,sans-serif"><tr>
+<td valign="top" width="50%" style="padding-right:8px"><b style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">%DO%</b><br>${day.dos.map(esc).join("<br>")}</td>
+<td valign="top" width="50%"><b style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d7222a">%DONT%</b><br>${day.donts.map(esc).join("<br>")}</td></tr></table>`;
+}
+export function dailyEmail(r: Row, d: number, today = "") {
+  const i = k(r), day = (r.days || []).find(x => x.date === today) || null;
+  const m = day && day.text ? { type: day.type as (typeof TYPES)[number], text: day.text } : messageFor(r, d), label = L.type[m.type][i];
   const book = r.books_on && r.book_list.length && d % 7 === 6 ? r.book_list[Math.floor(d / 7) % r.book_list.length] : null;
   const bookUrl = book ? "https://openlibrary.org/search?q=" + encodeURIComponent(book.title + " " + (book.by || "")) : "";
-  const inner = `<p style="margin:0 0 10px;color:#d7222a;font:700 12px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase">${esc(label)}</p>
-<p style="margin:0;font:italic 22px/1.45 Georgia,'Times New Roman',serif">${esc(m.text)}</p>
+  const wishPart = `<p style="margin:0 0 10px;color:#d7222a;font:700 12px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase">${esc(label)}</p>
+<p style="margin:0;font:italic 22px/1.45 Georgia,'Times New Roman',serif">${esc(m.text)}</p>`;
+  const inner = (day ? `${r.signs ? `<p style="margin:0 0 8px;color:#03678b;font:600 12px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.06em">${esc(r.signs)}</p>` : ""}
+<p style="margin:0;font:italic 26px/1.35 Georgia,'Times New Roman',serif">${esc(day.head)}</p>
+${readingHtml(day).replace("%DO%", esc(L.do[i])).replace("%DONT%", esc(L.dont[i]))}
+<div style="border-top:1px dashed #d6d6cf;margin:20px 0 16px"></div>
+${wishPart.replace("font:italic 22px", "font:italic 18px")}` : wishPart) + `
 <p style="margin:22px 0 0;color:#444444;font-size:14px"><b>${esc(L.yourWish[i])}:</b> ${esc(r.wish)}</p>
 ${book ? `<p style="margin:14px 0 0;font-size:14px"><b>${esc(L.book[i])}:</b> <a href="${esc(bookUrl)}" style="color:#03678b">${esc(book.title)}</a>${book.by ? " — " + esc(book.by) : ""}${book.why ? `<br><span style="color:#555555">${esc(book.why)}</span>` : ""}</p>` : ""}
 ${button(siteUrl() + "#wish", L.open[i])}`;
   const foot = `${esc(L.count(d + 1)[i])} ${esc(L.why[i])}<br><a href="${esc(stopLink(r))}" style="color:#03678b">${esc(L.stop[i])}</a>`;
+  const readingText = day ? `${r.signs ? r.signs + "\n\n" : ""}${day.head}\n\n${day.sign ? day.sign + "\n\n" : ""}${day.areas.map(a => `${a.name}: ${a.level}`).join(" · ")}\n${L.do[i]}: ${day.dos.join(", ")}\n${L.dont[i]}: ${day.donts.join(", ")}\n\n` : "";
   return {
-    subject: `✨ ${label} · ${i ? "Wishing Well" : "Хүслийн худаг"}`,
+    subject: day ? `✨ ${day.head}` : `✨ ${label} · ${i ? "Wishing Well" : "Хүслийн худаг"}`,
     html: layout(i, inner, foot),
-    text: `${label.toUpperCase()}\n\n${m.text}\n\n${L.yourWish[i]}: ${r.wish}\n${book ? `\n${L.book[i]}: ${book.title}${book.by ? " — " + book.by : ""}\n${bookUrl}\n` : ""}\n${L.open[i]}: ${siteUrl()}#wish\n\n${L.count(d + 1)[i]} ${L.why[i]}\n${L.stop[i]}: ${stopLink(r)}\n`,
+    text: `${readingText}${label.toUpperCase()}\n\n${m.text}\n\n${L.yourWish[i]}: ${r.wish}\n${book ? `\n${L.book[i]}: ${book.title}${book.by ? " — " + book.by : ""}\n${bookUrl}\n` : ""}\n${L.open[i]}: ${siteUrl()}#wish\n\n${L.count(d + 1)[i]} ${L.why[i]}\n${L.stop[i]}: ${stopLink(r)}\n`,
     unsub: oneClick(r),
   };
 }
@@ -203,6 +221,12 @@ async function subscribe(req: Request, cors: Record<string, string>) {
   const wish = clean(b.wish, 200);
   const msgs = { want: list(b.msgs?.want, 7, 220), could: list(b.msgs?.could, 7, 220), todo: list(b.msgs?.todo, 7, 220) };
   if (!EMAIL_RE.test(email) || !wish || !msgs.want.length || !msgs.could.length || !msgs.todo.length) return json({ error: "bad_request" }, 400, cors);
+  const days: Day[] = (Array.isArray(b.days) ? b.days : []).slice(0, 31).map((x: Record<string, unknown> | null) => {
+    const o = x || {};
+    const areas = (Array.isArray(o.areas) ? o.areas : []).slice(0, 4).map((a: Record<string, unknown> | null) => ({ name: clean(a?.name, 20), level: clean(a?.level, 20), lv: [0, 1, 2].includes(a?.lv as number) ? a?.lv as number : 1 })).filter(a => a.name && a.level);
+    return { date: /^\d{4}-\d{2}-\d{2}$/.test(String(o.date)) ? String(o.date) : "", head: clean(o.head, 160), sign: clean(o.sign, 240), dos: list(o.dos, 3, 50), donts: list(o.donts, 3, 50),
+      areas, type: typeof o.type === "string" && TYPES.includes(o.type as (typeof TYPES)[number]) ? o.type : "want", text: clean(o.text, 220) };
+  }).filter((x: Day) => x.date && x.head);
   const book_list: Book[] = (Array.isArray(b.bookList) ? b.bookList : []).slice(0, 3)
     .map((x: Record<string, unknown> | null) => ({ title: clean(x?.title, 160), by: clean(x?.by, 120), why: clean(x?.why, 220) })).filter((x: Book) => x.title);
 
@@ -214,7 +238,7 @@ async function subscribe(req: Request, cors: Record<string, string>) {
   if (lastHour.length >= cap) return json({ error: "busy" }, 429, cors);
 
   const row = {
-    email, wish, msgs, book_list,
+    email, wish, msgs, book_list, days, signs: clean(b.signs, 80) || null,
     lang: b.lang === "en" ? "en" : "mn",
     blocker: typeof b.blocker === "string" && BLOCKERS.includes(b.blocker) ? b.blocker : "clarity",
     pref: typeof b.pref === "string" && PREFS.includes(b.pref) ? b.pref : "mix",
@@ -275,7 +299,7 @@ async function daily(req: Request, cors: Record<string, string>) {
         await db("DELETE", { id: "eq." + r.id });
         ended++;
       } else {
-        await sendEmail({ to: r.email, ...dailyEmail(r, r.sent_count) });
+        await sendEmail({ to: r.email, ...dailyEmail(r, r.sent_count, today) });
         await db("PATCH", { id: "eq." + r.id }, { sent_count: r.sent_count + 1 });
         sent++;
       }

@@ -11,6 +11,8 @@ create table if not exists public.wish_subscribers (
   pref          text not null check (pref in ('want', 'could', 'todo', 'mix')),
   books_on      boolean not null default false,
   msgs          jsonb not null,          -- {"want": [...], "could": [...], "todo": [...]}
+  signs         text,                    -- e.g. "♌ Leo · Fire Horse year" (the birthday itself is never sent)
+  days          jsonb,                   -- the daily readings, one per date
   book_list     jsonb not null default '[]'::jsonb,
   confirm_token text unique,             -- cleared once confirmed
   unsub_token   text not null unique,
@@ -19,6 +21,10 @@ create table if not exists public.wish_subscribers (
   last_sent_on  date,                    -- Ulaanbaatar date of the last reminder
   sent_count    int not null default 0   -- after 30 reminders the row is deleted
 );
+
+-- for tables made before the daily readings were added
+alter table public.wish_subscribers add column if not exists signs text;
+alter table public.wish_subscribers add column if not exists days jsonb;
 
 create index if not exists wish_subscribers_email_idx on public.wish_subscribers (lower(email));
 create index if not exists wish_subscribers_due_idx on public.wish_subscribers (last_sent_on) where confirmed_at is not null;

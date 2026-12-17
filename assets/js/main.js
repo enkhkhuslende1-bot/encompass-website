@@ -145,9 +145,6 @@
     const fx = FOXES[qi % FOXES.length], img = $("motd-fox");
     if (!img.src.endsWith(`/${fx}.png`)) img.src = `assets/img/fox/${fx}.png`;
     img.alt = FOX_ALT[fx][lang === "en" ? 1 : 0];
-    $("motd-date").textContent = (lang === "en"
-      ? today.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
-      : `${today.getFullYear()} оны ${today.getMonth() + 1}-р сарын ${today.getDate()}`);
   }
   $("motd-next").addEventListener("click", () => { qi = (qi + 1) % Q.length; renderQuote(); });
 
