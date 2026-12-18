@@ -20,30 +20,30 @@ window.HERO_PHOTOS = [
 ];
 
 window.PILLARS = [
-  { icon: "star", c: "var(--yellow)", h: { mn: "Семинар", en: "Seminars" },
+  { icon: "star", c: "var(--m-orange)", h: { mn: "Семинар", en: "Seminars" },
     p: { mn: "Гурван цагийн үнэгүй workshop: мэргэжлийн чиг баримжаа, дижитал ур чадвар ба AI, нөөц боломж ашиглах.", en: "A free three-hour workshop: career orientation, digital skills & AI, and finding resources." },
     a: { mn: "Хөтөлбөр үзэх →", en: "See the programme →" }, href: "#seminars" },
-  { icon: "chart", c: "var(--teal)", h: { mn: "Судалгаа", en: "Research" },
+  { icon: "chart", c: "var(--m-blue)", h: { mn: "Судалгаа", en: "Research" },
     p: { mn: "Сурагчдын ШИМТ (шинжлэх ухаан, инженер, математик, технологи) боломж байршлаас хэрхэн хамаардгийг судалдаг.", en: "We study how students' STEM opportunities depend on where they live." },
     a: { mn: "Судалгааны тухай →", en: "About the research →" }, href: "#research" },
-  { icon: "compass", c: "var(--red)", h: { mn: "Боломжийн сан", en: "Opportunity library" },
+  { icon: "compass", c: "var(--m-red)", h: { mn: "Боломжийн сан", en: "Opportunity library" },
     p: { mn: "Хөтөлбөр, дадлага, тэмцээн, сайн дурын ажлын мэдээллийг шалгуур, хугацаа, зардлын хамт нэг дор.", en: "Programmes, internships, competitions and volunteering — with eligibility, deadlines and cost — in one place." },
     a: { mn: "Боломж хайх →", en: "Find an opportunity →" }, href: "#opportunities" }
 ];
 
 // Семинарын хуваарь (минутаар)
 window.AGENDA = [
-  { from: "0:00", to: "0:10", min: 10, c: "#0f2d3a", part: { mn: "Нээлт", en: "Opening" }, what: { mn: "ENCOMPASS сургалтын танилцуулга", en: "Introduction to ENCOMPASS" } },
-  { from: "0:10", to: "0:50", min: 40, c: "#f08a2c", part: { mn: "Семинар 1", en: "Seminar 1" }, what: { mn: "Мэргэжлийн чиг баримжаа", en: "Career orientation" } },
-  { from: "0:50", to: "1:40", min: 50, c: "#03678b", part: { mn: "Семинар 2", en: "Seminar 2" }, what: { mn: "Дижитал ур чадвар ба AI", en: "Digital skills & AI" } },
-  { from: "1:40", to: "2:20", min: 40, c: "#1fb86a", part: { mn: "Семинар 3", en: "Seminar 3" }, what: { mn: "Нөөц боломж ашиглах", en: "Finding & using resources" } },
-  { from: "2:20", to: "2:30", min: 10, c: "#e8409f", part: { mn: "Завсарлага", en: "Break" }, what: { mn: "Мэндчилгээ бичлэг, судалгаа бөглөх заавар", en: "Greeting video, survey instructions" } },
-  { from: "2:30", to: "2:50", min: 20, c: "#d7222a", part: { mn: "Судалгаа", en: "Survey" }, what: { mn: "Цахим системээр судалгааны асуулга бөглөх", en: "Students complete the online survey" } },
-  { from: "2:50", to: "3:00", min: 10, c: "#c79a10", part: { mn: "Хаалт", en: "Closing" }, what: { mn: "Дүгнэлт, дурсгалын зураг", en: "Wrap-up and group photo" } }
+  { from: "0:00", to: "0:10", min: 10, c: "var(--m-navy)", part: { mn: "Нээлт", en: "Opening" }, what: { mn: "ENCOMPASS сургалтын танилцуулга", en: "Introduction to ENCOMPASS" } },
+  { from: "0:10", to: "0:50", min: 40, c: "var(--m-orange)", part: { mn: "Семинар 1", en: "Seminar 1" }, what: { mn: "Мэргэжлийн чиг баримжаа", en: "Career orientation" } },
+  { from: "0:50", to: "1:40", min: 50, c: "var(--m-blue)", part: { mn: "Семинар 2", en: "Seminar 2" }, what: { mn: "Дижитал ур чадвар ба AI", en: "Digital skills & AI" } },
+  { from: "1:40", to: "2:20", min: 40, c: "var(--m-red)", part: { mn: "Семинар 3", en: "Seminar 3" }, what: { mn: "Нөөц боломж ашиглах", en: "Finding & using resources" } },
+  { from: "2:20", to: "2:30", min: 10, c: "var(--m-navy)", part: { mn: "Завсарлага", en: "Break" }, what: { mn: "Мэндчилгээ бичлэг, судалгаа бөглөх заавар", en: "Greeting video, survey instructions" } },
+  { from: "2:30", to: "2:50", min: 20, c: "var(--m-orange)", part: { mn: "Судалгаа", en: "Survey" }, what: { mn: "Цахим системээр судалгааны асуулга бөглөх", en: "Students complete the online survey" } },
+  { from: "2:50", to: "3:00", min: 10, c: "var(--m-navy)", part: { mn: "Хаалт", en: "Closing" }, what: { mn: "Дүгнэлт, дурсгалын зураг", en: "Wrap-up and group photo" } }
 ];
 
 window.SEMINARS = [
-  { n: "01", c: "#f08a2c", time: "0:10–0:50",
+  { n: "01", c: "var(--m-orange)", time: "0:10–0:50",
     h: { mn: "Мэргэжлийн чиг баримжаа", en: "Career orientation" },
     p: { mn: "Өөрийн үнэт зүйлс, хүсэл эрмэлзэл, давуу талаа тодорхойлж, \"амжилт\" гэж юу болохыг өөрийн хэлээр тодорхойлно.", en: "Students identify their values, ambitions and strengths, and define \"success\" in their own words." },
     goals: { mn: ["Амжилтыг өөрийн хэлээр тодорхойлох", "Үнэт зүйлсээ таньж мэдэх", "Хэвшмэл бус амьдралын замналуудыг судлах", "Цаашдын нэг тодорхой алхам тодорхойлох"],
@@ -54,7 +54,7 @@ window.SEMINARS = [
       { s: { mn: "~10 мин", en: "~10 min" }, h: { mn: "\"Хэн ч хэлээгүй, гэтэл хийдэг зүйлс\"", en: "\"Things I do that no one asked me to\"" }, p: { mn: "Шаардлагагүй ч өөрөө хийдэг зүйлээ 3 минут бичиж, хосоороо хуваалцана.", en: "Three minutes of solo writing about what you do without being asked, then share in pairs." } },
       { s: { mn: "Хэлэлцүүлэг", en: "Discussion" }, h: { mn: "\"Хоёр зам\" — Дүрд тоглох", en: "\"Two paths\" — role play" }, p: { mn: "Нэг дүрийн хоёр өөр, аль аль нь бодитой замналыг бүлгээр хэлэлцэж, үнэт зүйлстэй нь харьцуулна.", en: "Small groups discuss two different but equally real paths for one character and compare them with their values." } }
     ] },
-  { n: "02", c: "#03678b", time: "0:50–1:40",
+  { n: "02", c: "var(--m-blue)", time: "0:50–1:40",
     h: { mn: "Дижитал ур чадвар ба AI", en: "Digital skills & AI" },
     p: { mn: "AI яаж ажилладаг, хэзээ хэрэглэх, хэзээ хэрэглэхгүй байх, хүний харилцааны давуу тал болон технологийн нөлөөг ойлгоно.", en: "How AI works, when to use it and when not to, the strengths of human connection, and technology's impact." },
     goals: { mn: ["AI яаж бүтдэгийг ойлгох — шидтэй биш", "AI-н байгаль орчин, нийгмийн зардлыг мэдэх", "AI-аар бүтээсэн агуулгыг таних", "Хүний харилцааны давуу талыг ухамсарлах"],
@@ -65,7 +65,7 @@ window.SEMINARS = [
       { s: { mn: "Тоглоом", en: "Game" }, h: { mn: "\"AI мөн үү?\"", en: "\"Is it AI?\"" }, p: { mn: "AI болон хүний бүтээсэн зураг, текстийг ялгана: хэт жигд бичвэр, хуурамч гар, ерөнхийлсөн мэдрэмж.", en: "Tell AI and human images and texts apart: too-smooth writing, odd hands, generic feeling." } },
       { s: { mn: "Дадлага", en: "Practice" }, h: { mn: "Муу prompt → Сайн prompt", en: "Bad prompt → good prompt" }, p: { mn: "Ерөнхий асуултыг нарийн, нөхцөл байдлаа тодорхой хэлсэн prompt болгож бичнэ.", en: "Turn a vague question into a specific prompt that clearly states your own situation." } }
     ] },
-  { n: "03", c: "#1fb86a", time: "1:40–2:20",
+  { n: "03", c: "var(--m-red)", time: "1:40–2:20",
     h: { mn: "Нөөц олох, ашиглах", en: "Finding & using resources" },
     p: { mn: "Жинхэнэ амжилттай сурагчдын туршлагаар суралцаж, өөрийн нөхцөлд тохирсон боломжуудыг тодорхойлно.", en: "Learn from real students' journeys and identify opportunities that fit your own situation." },
     goals: { mn: ["Жинхэнэ амжилтын кейс судалгаатай ажиллах", "\"Боломж байхгүй\" биш — \"мэдэхгүй\" байсныг ухамсарлах", "Өөрийн нөхцөлд тохирсон нөөцийг тодорхойлох", "Нэг нөөцийг долоо хоногт судлах амлалт өгөх"],

@@ -114,10 +114,11 @@
   window.ENC = { get lang() { return lang; }, ui: k => ui(k) };
 
   /* ───────────── Home renders ───────────── */
+  /* About pillars: small square tiles in the banner's shapes */
   const ICON = {
-    star: c => `<svg viewBox="0 0 44 44"><rect x="4" y="6" width="36" height="24" rx="4" fill="none" stroke="${c}" stroke-width="4"/><path d="M22 30v8M14 40h16" stroke="${c}" stroke-width="4" stroke-linecap="round"/></svg>`,
-    chart: c => `<svg viewBox="0 0 44 44"><rect x="4" y="22" width="9" height="18" rx="3" fill="${c}"/><rect x="17.5" y="12" width="9" height="28" rx="3" fill="${c}"/><rect x="31" y="4" width="9" height="36" rx="3" fill="${c}"/></svg>`,
-    compass: c => `<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="${c}" stroke-width="4"/><path d="M29 15l-4.5 9.5L15 29l4.5-9.5z" fill="${c}"/></svg>`
+    star: c => `<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="var(--m-navy)"/><path d="M0,44A22,22 0 0 1 44,44Z" fill="${c}"/><circle cx="22" cy="13" r="6" fill="${c}"/></svg>`,
+    chart: c => `<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="var(--m-navy)"/><rect x="7" y="24" width="8" height="14" fill="${c}"/><rect x="18" y="16" width="8" height="22" fill="${c}"/><rect x="29" y="7" width="8" height="31" fill="${c}"/></svg>`,
+    compass: c => `<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="var(--m-navy)"/><path d="M0,0H44A44,44 0 0 1 0,44Z" fill="${c}"/><circle cx="31" cy="31" r="5" fill="#fff"/></svg>`
   };
   /* Hero: labels beside the four flags on the road */
   const STEPS = () => [[{ mn: "Судалгаа", en: "Research" }, { mn: "107 сургууль", en: "107 schools" }], [{ mn: "Семинар", en: "Seminars" }, { mn: "320+ семинар", en: "320+ seminars" }],
@@ -179,7 +180,7 @@
     renderStory(); window.ENC_ARTS.build(); placeTags();
     $("pillars").innerHTML = PILLARS.map(p => `<div class="pillar glass">${ICON[p.icon](p.c)}<h3>${esc(L(p.h))}</h3><p>${esc(L(p.p))}</p><a href="${p.href}">${esc(L(p.a))}</a></div>`).join("");
     const total = AGENDA.reduce((s, a) => s + a.min, 0);
-    $("timeline").innerHTML = AGENDA.map(a => `<div style="width:${a.min / total * 100}%;background:${a.c}">${a.min >= 40 ? esc(L(a.part)) : ""}</div>`).join("");
+    $("timeline").innerHTML = AGENDA.map(a => `<div style="width:${a.min / total * 100}%;background:${a.c}${/orange|blue/.test(a.c) ? ";color:#0d076e" : ""}">${a.min >= 40 ? esc(L(a.part)) : ""}</div>`).join("");
     $("agenda").innerHTML = AGENDA.map(a => `<tr><td>${a.from}–${a.to}</td><td><span class="dot" style="background:${a.c}"></span>${esc(L(a.part))}</td><td>${esc(L(a.what))}</td></tr>`).join("");
     $("sems").innerHTML = SEMINARS.map(s => `<article class="sem glass" style="--c:${s.c}">
       <div><div class="num">${s.n}</div><h3>${esc(L(s.h))}</h3><p class="meta">${s.time}</p><p>${esc(L(s.p))}</p>
@@ -455,23 +456,50 @@
   })();
 
   // Hero mosaic: the shapes take turns, one at a time, to turn a quarter about their own square
+  /* Inner pages: a strip of banner tiles across the top of every tab, a different pattern on each */
+  (function tileBands() {
+    const C = ["var(--m-navy)", "var(--m-orange)", "var(--m-red)", "var(--m-blue)"];
+    const QC = { tl: "M0,0H100A100,100 0 0 1 0,100Z", tr: "M100,0V100A100,100 0 0 1 0,0Z", br: "M100,100H0A100,100 0 0 1 100,0Z", bl: "M0,100V0A100,100 0 0 1 100,100Z" };
+    const HC = { b: "M0,100A50,50 0 0 1 100,100Z", t: "M100,0A50,50 0 0 1 0,0Z", l: "M0,0A50,50 0 0 1 0,100Z", r: "M100,100A50,50 0 0 1 100,0Z" };
+    const TR = ["0,0 100,0 0,100", "0,0 100,0 100,100", "0,0 0,100 100,100", "100,0 100,100 0,100"];
+    document.querySelectorAll(".view:not([data-view=home])").forEach((v, k) => {
+      let seed = 7 + k * 101;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const pick = a => a[Math.floor(rnd() * a.length)];
+      let out = "", prev = -1, face = -9;
+      for (let x = 0; x < 30; x++) {
+        let bg; do bg = rnd() < .12 && prev !== 4 ? 4 : Math.floor(rnd() * 4); while (bg === prev); prev = bg;
+        const bgc = bg === 4 ? "var(--m-bg)" : C[bg];
+        let fg; do fg = Math.floor(rnd() * 4); while (fg === bg);
+        const f = C[fg], t = rnd();
+        let shape, still = "";
+        if (t < .3) shape = `<path d="${pick(Object.values(QC))}" fill="${f}"/>`;
+        else if (t < .55) shape = `<path d="${pick(Object.values(HC))}" fill="${f}"/>`;
+        else if (t < .75) shape = `<polygon points="${pick(TR)}" fill="${f}"/>`;
+        else if (t < .88) { shape = `<circle cx="50" cy="50" r="38" fill="${f}"/>`; still = " still"; }
+        else if (t < .94 && bg !== 2 && x - face > 11) { face = x; shape = `<circle cx="50" cy="50" r="42" fill="var(--m-red)"/><circle cx="36" cy="44" r="6" fill="var(--m-navy)"/><circle cx="64" cy="44" r="6" fill="var(--m-navy)"/>`; still = " still"; }
+        else shape = `<path d="${pick(Object.values(HC))}" fill="${f}"/>`;
+        out += `<g transform="translate(${x * 100 - .4} -.4) scale(1.008)"><rect width="100" height="100" fill="${bgc}"/><g class="r${still}"><rect width="100" height="100" fill="none"/>${shape}</g></g>`;
+      }
+      v.insertAdjacentHTML("afterbegin", `<svg class="vband" viewBox="0 0 3000 100" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">${out}</svg>`);
+    });
+  })();
+
+  /* One shape at a time turns a quarter in whichever tile picture is on screen (home hero or a tab's strip) */
   (function turnTiles() {
-    const hero = document.querySelector(".hero");
-    if (!hero) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let seen = true, queue = [];
-    const shapes = () => {
-      const art = [...hero.querySelectorAll(".hero-art")].find(a => a.getBoundingClientRect().width);
-      return art ? [...art.querySelectorAll(".r:not(.still)")] : [];
-    };
+    let queue = [], art = null;
+    const visible = el => { const r = el.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
     const turn = () => {
-      if (!seen || document.hidden || still.matches || root.classList.contains("intro-on")) return;
-      if (!queue.length) queue = shapes().sort(() => Math.random() - .5);
+      if (document.hidden || still.matches || root.classList.contains("intro-on")) return;
+      const now = [...document.querySelectorAll(".hero-art, .vband")].find(visible);
+      if (!now) return;
+      if (now !== art) { art = now; queue = []; }
+      if (!queue.length) queue = [...art.querySelectorAll(".r:not(.still)")].filter(visible).sort(() => Math.random() - .5);
       const el = queue.pop(); if (!el) return;
       const a = (+el.dataset.a || 0) + (Math.random() < .5 ? 90 : -90);
       el.dataset.a = a; el.style.transform = `rotate(${a}deg)`;
     };
-    if ("IntersectionObserver" in window) new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(hero);
     setTimeout(() => setInterval(turn, 1100), 1800);
   })();
 }
