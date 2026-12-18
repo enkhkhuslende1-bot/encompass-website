@@ -1,4 +1,5 @@
-// ENCOMPASS logo as vector pieces (no blue background).
+// ENCOMPASS logo as three whole arrows (no blue background):
+// lg-n1 green+red needle, lg-n2 pink+blue needle, lg-arrow the orange arrow.
 // Day: black outlines on white. Night: white outlines on black.
 // Fills every element with a data-logo attribute; main.js calls ENC_LOGO.paint() when the theme changes.
 (function () {
@@ -6,10 +7,8 @@
     const bg = dark ? "#000" : "#fff", line = dark ? "#fff" : "#111";
     const piece = (pts, fill) => `<polygon points="${pts}" fill="${fill}" stroke="${line}" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="12" paint-order="stroke"/>`;
     return `<svg class="logo-svg" viewBox="66 66 380 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-<g class="lg lg-green">${piece("255,118 236,206 282,226", "#1ad175")}</g>
-<g class="lg lg-pink">${piece("364,168 284,206 286,222 318,236", "#f13ea6")}</g>
-<g class="lg lg-blue">${piece("204,262 188,248 119,287 200,292", "#11b4f7")}</g>
-<g class="lg lg-red">${piece("222,284 195,381 250,318", "#eb191c")}</g>
+<g class="lg lg-n1">${piece("255,118 236,206 282,226", "#1ad175")}${piece("222,284 195,381 250,318", "#eb191c")}</g>
+<g class="lg lg-n2">${piece("364,168 284,206 286,222 318,236", "#f13ea6")}${piece("204,262 188,248 119,287 200,292", "#11b4f7")}</g>
 <g class="lg lg-arrow"><polygon points="121,148 422,291 316,303 327,408" fill="${line}" stroke="${bg}" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="12" paint-order="stroke"/>
 <polygon points="177,184 389,286 313,293" fill="#fd8c00"/><polygon points="170,195 307,302 316,378" fill="#fd8c00"/></g></svg>`;
   }
