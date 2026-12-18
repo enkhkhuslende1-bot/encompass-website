@@ -577,6 +577,30 @@ details.schools summary{cursor:pointer;padding:18px 20px;font-weight:600;min-hei
 @media (max-width:1000px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gph{border-radius:10px;border-bottom-width:4px}.gph figcaption{padding:9px 11px 11px}.gph b{font-size:14.5px}.gph span{font-size:12.5px}.gal-head{margin-top:48px}.gal-head h3{font-size:22px;white-space:nowrap}}
 
+/* Opportunity cards: folded until clicked */
+.grid{align-items:start}
+.card{cursor:pointer;gap:8px}
+.card h3{margin:4px 0 0}
+.card-tg{all:unset;cursor:pointer;display:block;font:inherit;color:inherit;border-radius:4px}
+.card-tg:focus-visible{outline:3px solid var(--m-orange);outline-offset:3px}
+.card-quick{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 0;font-size:14.5px;color:var(--ink)}
+.card-quick b{font-weight:500;color:var(--muted)}
+.card-quick .free{color:#0f8a4b;font-weight:600}
+:root[data-theme=dark] .card-quick .free{color:#6be3a1}
+.card-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.card.open .card-body{grid-template-rows:1fr}
+.card-body>div{overflow:hidden;display:flex;flex-direction:column;gap:10px;min-height:0;cursor:auto}
+.card.open .card-body>div{padding-top:8px;border-top:1px solid var(--line);margin-top:6px}
+.card-body .go{margin-top:0}
+.card-more{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-weight:600;font-size:14px;color:var(--head)}
+.card-more i{position:relative;width:30px;height:30px;flex:none;border-radius:50%;background:var(--m-navy);transition:transform .35s,background .2s}
+.card-more i::before,.card-more i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:#fff;border-radius:1px}
+.card-more i::after{transform:rotate(90deg);transition:transform .35s}
+.card:hover .card-more i{background:var(--m-orange)}
+.card.open .card-more i{transform:rotate(180deg);background:var(--m-orange)}
+.card.open .card-more i::after{transform:rotate(0)}
+.card.open{border-top-color:var(--m-orange)}
+
 /* ───────── Inner pages in the banner style ─────────
    Every tab opens with a strip of the banner's tiles; titles in condensed capitals with the orange quarter;
    cards carry a colour stripe in orange, blue, red or indigo; navy panels are flat indigo with corner shapes. */

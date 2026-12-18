@@ -234,17 +234,33 @@
   const types = [...new Set(OPPS.map(o => o.t))];
   if (!types.includes(state.t)) state.t = "";
 
-  function card(o) {
-    const fl = FIELDS.find(f => f.id === o.f) || {};
-    const rows = [["due", tr(o.due)], ["who", O(o, "who")], ["cost", tr(o.cost)], ["loc", tr(o.loc)], ["time", tr(o.time)]].filter(r => r[1])
-      .map(([k, v]) => `<dt>${ui(k)}</dt><dd${k === "cost" && isFree(o) ? ' class="free"' : ""}>${esc(v)}</dd>`).join("");
+  /* Opportunity cards start folded: field, type, name, organisation, deadline and cost.
+     A click (or Enter on the title) unfolds the rest; each card opens on its own. */
+  const openOpp = new Set();
+  function card(o, k) {
+    const fl = FIELDS.find(f => f.id === o.f) || {}, en = lang === "en";
+    /* deadline, and cost when free, already show on the folded card */
+    const rows = [["who", O(o, "who")], ["cost", isFree(o) ? "" : tr(o.cost)], ["loc", tr(o.loc)], ["time", tr(o.time)]].filter(r => r[1])
+      .map(([k, v]) => `<dt>${ui(k)}</dt><dd>${esc(v)}</dd>`).join("");
     const note = O(o, "note");
     const foot = o.link ? `<a class="go" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(tr(o.ll) || ui("details"))} →</a>`
       : o.contact ? `<p class="contact"><b>${ui("contact")}:</b> ${esc(o.contact)}</p>` : "";
-    return `<article class="card glass">
-      <div class="top"><span class="fld"><i class="f-${o.f}"></i>${esc(lang === "en" ? fl.en : fl.name)}</span><span class="type">${esc(tr(o.t))}</span></div>
-      <h3>${esc(O(o, "name"))}</h3>${O(o, "org") ? `<p class="org">${esc(O(o, "org"))}</p>` : ""}
-      <dl>${rows}</dl>${note ? `<p class="note">${esc(note)}</p>` : ""}${foot}</article>`;
+    const open = openOpp.has(o.name), id = "opp-" + k;
+    const quick = [o.due ? `<span><b>${ui("due")}:</b> ${esc(tr(o.due))}</span>` : "", isFree(o) ? `<span class="free">${esc(tr(o.cost))}</span>` : ""].join("");
+    return `<article class="card${open ? " open" : ""}" data-opp="${esc(o.name)}">
+      <div class="top"><span class="fld"><i class="f-${o.f}"></i>${esc(en ? fl.en : fl.name)}</span><span class="type">${esc(tr(o.t))}</span></div>
+      <h3><button class="card-tg" type="button" aria-expanded="${open}" aria-controls="${id}">${esc(O(o, "name"))}</button></h3>${O(o, "org") ? `<p class="org">${esc(O(o, "org"))}</p>` : ""}
+      ${quick ? `<p class="card-quick">${quick}</p>` : ""}
+      <div class="card-body" id="${id}"${open ? "" : " inert"}><div><dl>${rows}</dl>${note ? `<p class="note">${esc(note)}</p>` : ""}${foot}</div></div>
+      <span class="card-more" aria-hidden="true"><span>${open ? (en ? "Less" : "Хураах") : (en ? "More" : "Дэлгэрэнгүй")}</span><i></i></span></article>`;
+  }
+  function toggleOpp(c) {
+    const open = !c.classList.contains("open"), en = lang === "en";
+    c.classList.toggle("open", open);
+    c.querySelector(".card-tg").setAttribute("aria-expanded", String(open));
+    c.querySelector(".card-body").inert = !open;
+    c.querySelector(".card-more span").textContent = open ? (en ? "Less" : "Хураах") : (en ? "More" : "Дэлгэрэнгүй");
+    open ? openOpp.add(c.dataset.opp) : openOpp.delete(c.dataset.opp);
   }
   function renderOpps() {
     $("type").innerHTML = `<option value="">${ui("allTypes")}</option>` + types.map(t => `<option value="${esc(t)}">${esc(tr(t))}</option>`).join("");
@@ -254,7 +270,7 @@
     const q = state.q.trim().toLowerCase();
     const list = OPPS.filter(o => (!state.f || o.f === state.f) && (!state.t || o.t === state.t) && (!state.free || isFree(o)) &&
       (!q || [o.name, o.org, o.note, o.who, o.t, o.loc, o.en && Object.values(o.en).join(" ")].join(" ").toLowerCase().includes(q)));
-    $("grid").innerHTML = list.length ? list.slice(0, state.limit).map(card).join("")
+    $("grid").innerHTML = list.length ? list.slice(0, state.limit).map((o, k) => card(o, k)).join("")
       : `<div class="empty">${ui("empty")}</div>`;
     $("count").textContent = ui("count")(list.length, OPPS.length);
     const left = list.length - state.limit;
@@ -267,6 +283,10 @@
   $("type").addEventListener("change", e => set("t", e.target.value));
   $("free").addEventListener("change", e => set("free", e.target.checked));
   $("more").addEventListener("click", () => { state.limit += PAGE; renderOpps(); });
+  $("grid").addEventListener("click", e => {
+    const c = e.target.closest(".card"); if (!c || e.target.closest(".card-body")) return;
+    if (e.target.closest(".card-tg") || !getSelection().toString()) toggleOpp(c);
+  });
 
   /* ───────────── Research ───────────── */
   const S = window.SCHOOLS || [], byA = {};
