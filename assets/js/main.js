@@ -9,84 +9,32 @@
   const L = x => (x && typeof x === "object" && !Array.isArray(x)) ? (x[lang] ?? x.mn ?? "") : (x ?? "");
   const ui = k => window.UI[lang][k];
   const CFG = window.CONFIG || {};
-  const MASCOT = "assets/img/fox/fox.png", FOX_LAB = "assets/img/fox/fox-lab.png";
+  const LOGO = () => window.ENC_LOGO ? window.ENC_LOGO.svg(root.dataset.theme === "dark") : "";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ───────────── Stars ───────────── */
-  // Тогтмол санамсаргүй тоо (од бүр ачаалах бүрт нэг байрлалд байна)
-  const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const starPath = (x, y, r) => {
-    let d = "";
-    for (let i = 0; i < 10; i++) {
-      const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.48 : r;
-      d += (i ? "L" : "M") + (x + rr * Math.cos(a)).toFixed(1) + " " + (y + rr * Math.sin(a)).toFixed(1);
-    }
-    return d + "Z";
-  };
-  const sparkle = (x, y, r) => `M${x} ${y - r}Q${x + r * .15} ${y - r * .15} ${x + r} ${y}Q${x + r * .15} ${y + r * .15} ${x} ${y + r}Q${x - r * .15} ${y + r * .15} ${x - r} ${y}Q${x - r * .15} ${y - r * .15} ${x} ${y - r}Z`;
-
-  function drawSky() {
-    const svg = $("sky"), w = innerWidth, h = innerHeight, dark = root.dataset.theme === "dark", r = rng(7);
-    const n = Math.round(w * h / (dark ? 16000 : 22000));
-    const cols = dark ? ["#f6c731", "#ffe28a", "#f6c731"] : ["#f7c948", "#f4a3c4", "#ffd979"];
-    // Twinkling stars sit in their own layer without the glow filter, so animating them stays cheap.
-    let out = `<g class="sky-move">`;
-    for (let i = 0; i < n; i++) {
-      const x = r() * w, y = r() * h, s = 3 + r() * (dark ? 8 : 10), c = cols[i % cols.length], o = (dark ? .5 : .5) + r() * .45;
-      const anim = `--o:${o.toFixed(2)};--d:${(2.6 + r() * 4).toFixed(1)}s;--dl:-${(r() * 6).toFixed(1)}s`;
-      out += r() < .7
-        ? `<path class="tw" style="${anim}" d="${starPath(x, y, s)}" fill="${c}" stroke="${c}" stroke-width="${(s / 4).toFixed(1)}" stroke-linejoin="round"/>`
-        : `<path class="tw sp" style="${anim}" d="${sparkle(x, y, s)}" fill="${c}"/>`;
-    }
-    out += "</g>";
-    if (dark) {
-      // a shooting star now and then
-      out += `<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4c2" stop-opacity="0"/><stop offset="1" stop-color="#fff4c2"/></linearGradient>
-        <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
-      [[.78, .06, 0], [.42, .12, 6.5]].forEach(([a, b, dl]) => { const x = a * w, y = b * h;
-        out += `<g class="shoot" style="--sdl:${dl}s"><line x1="${(x - 120).toFixed(0)}" y1="${(y - 50).toFixed(0)}" x2="${x.toFixed(0)}" y2="${y.toFixed(0)}" stroke="url(#sg)" stroke-width="2" stroke-linecap="round"/></g>`; });
-      out += `<g filter="url(#glow)" class="sky-move">`;
-    } else out += "<g>";
-    if (dark) { // tiny dust
-      for (let i = 0; i < n * 1.5; i++) out += `<circle cx="${(r() * w).toFixed(0)}" cy="${(r() * h).toFixed(0)}" r="${(r() * 1.2 + .4).toFixed(1)}" fill="#fff4c2" opacity="${(r() * .5 + .2).toFixed(2)}"/>`;
-      // a small constellation in the top-right
-      const c = [[.62, .16], [.68, .1], [.74, .18], [.8, .12], [.86, .2], [.91, .14]].map(([a, b]) => [a * w, b * h]);
-      out += `<polyline points="${c.map(p => p.join(",")).join(" ")}" fill="none" stroke="#f6c731" stroke-opacity=".35" stroke-width="1.2"/>`;
-      c.forEach(([x, y]) => out += `<path d="${starPath(x, y, 6)}" fill="#ffe28a" stroke="#ffe28a" stroke-width="1.5" stroke-linejoin="round"/>`);
-    }
-    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    svg.innerHTML = out + "</g>";
-  }
-  // Star tiles for bands and covers
-  function tile(colors, seed, size = 240, count = 9) {
-    const r = rng(seed); let s = "";
-    for (let i = 0; i < count; i++) {
-      const x = 12 + r() * (size - 24), y = 12 + r() * (size - 24), rad = 4 + r() * 9, c = colors[i % colors.length];
-      s += `<path d='${starPath(x, y, rad)}' fill='${c}' stroke='${c}' stroke-width='${(rad / 4).toFixed(1)}' stroke-linejoin='round'/>`;
-    }
-    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}'>${s}</svg>`)}")`;
-  }
-  root.style.setProperty("--stars-y", tile(["#f6c731", "#f6c731", "#ffe28a"], 3));
-  root.style.setProperty("--stars-band", tile(["#f6c731", "#ffe28a"], 9, 380, 6));
-  root.style.setProperty("--stars-p", tile(["#f6c731", "#f4a3c4"], 11));
-  root.style.setProperty("--stars-t", tile(["#03678b", "#d7222a", "#03678b"], 5, 220, 7));
 
   /* ───────────── Theme ───────────── */
   function setTheme(t) {
     root.dataset.theme = t; store("enc-theme", t);
     document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setTheme === t));
-    drawSky();
+    if (window.ENC_LOGO) window.ENC_LOGO.paint();
+    if (window.ENC_ARTS) window.ENC_ARTS.build();
   }
   document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.setTheme)));
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawSky, 150); });
-  // stars drift a little with the mouse (desktop only)
-  if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let raf = 0;
-    addEventListener("pointermove", e => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => { raf = 0;
-        root.style.setProperty("--mx", ((e.clientX / innerWidth) - .5).toFixed(3)); root.style.setProperty("--my", ((e.clientY / innerHeight) - .5).toFixed(3)); });
-    }, { passive: true });
-  }
+
+  /* ───────────── Intro: the logo pieces fly in and join, then the page opens ───────────── */
+  (function intro() {
+    const el = $("intro");
+    if (!root.classList.contains("intro-on")) { el.remove(); return; }
+    try { sessionStorage.setItem("enc-intro", "1"); } catch (e) {}
+    const timers = [];
+    const done = () => { timers.forEach(clearTimeout); el.classList.add("out"); root.classList.remove("intro-on"); placeTags(); setTimeout(() => el.remove(), 700); };
+    requestAnimationFrame(() => el.classList.add("go"));
+    timers.push(setTimeout(() => el.classList.add("formed"), 1650));
+    timers.push(setTimeout(done, 2900));
+    $("intro-skip").addEventListener("click", done);
+    addEventListener("keydown", function k(e) { if (e.key === "Escape") { done(); removeEventListener("keydown", k); } });
+  })();
 
   /* ───────────── Language ───────────── */
   const MN = {}; // original Mongolian HTML, captured once
@@ -107,19 +55,20 @@
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }));
 
   /* ───────────── Nav (үндсэн нэр + нөгөө хэлээр жижиг) ───────────── */
+  // top: shown in the header menu; the rest are reached from the footer and the page arrows
   const NAV = [
-    { id: "home", mn: "Нүүр", en: "Home" },
+    { id: "home", mn: "Нүүр", en: "Home", top: false },
     { id: "about", mn: "Бидний тухай", en: "About" },
     { id: "seminars", mn: "Семинар", en: "Seminars" },
     { id: "opportunities", mn: "Боломжууд", en: "Opportunities" },
     { id: "path", mn: "Замаа ол", en: "Find your path" },
     { id: "research", mn: "Судалгаа", en: "Research" },
     { id: "team", mn: "Баг", en: "Team" },
-    { id: "policy", mn: "Policy by STEM", en: "Policy by STEM" },
-    { id: "featured", mn: "Алдрын танхим", en: "Hall of Fame" }
+    { id: "policy", mn: "Нийтлэл", en: "Articles" },
+    { id: "featured", mn: "Алдрын танхим", en: "Hall of Fame", top: false }
   ];
   function renderNav() {
-    $("nav-list").innerHTML = NAV.map(n => `<li><a href="#${n.id}">${esc(n[lang])}</a></li>`).join("")
+    $("nav-list").innerHTML = NAV.filter(n => n.top !== false).map(n => `<li><a href="#${n.id}">${esc(n[lang])}</a></li>`).join("")
       + `<li class="nav-join"><a href="#join">${lang === "en" ? "Join the council" : "Бидэнтэй нэгдэх"}</a></li>`;
     // Хуудас бүрийн доор: өмнөх / дараагийн хуудас
     document.querySelectorAll(".view").forEach(v => {
@@ -151,17 +100,10 @@
   const dayNo = Math.floor((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(2026, 0, 1)) / 864e5);
   const start = Math.floor((Date.parse(window.QUOTES_START || "2026-01-01") ) / 864e5) - Math.floor(Date.UTC(2026, 0, 1) / 864e5);
   let qi = (((dayNo - start) % Q.length) + Q.length) % Q.length;
-  // Өдөр бүр өөр үнэг (assets/img/fox/)
-  const FOXES = ["fox-study", "fox-math", "fox-lab", "fox-sleep", "fox-cry", "fox"];
-  const FOX_ALT = { "fox-study": ["Ном барьсан үнэг", "Fox holding a book"], "fox-math": ["Математик бодож буй үнэг", "Fox doing maths"], "fox-lab": ["Эрдэмтэн үнэг", "Scientist fox"],
-    "fox-sleep": ["Номон дээрээ унтсан үнэг", "Fox asleep on a book"], "fox-cry": ["Уйлсан ч хичээлээ хийж буй үнэг", "Fox crying but still studying"], "fox": ["ENCOMPASS-ийн үнэг", "The ENCOMPASS fox"] };
   function renderQuote() {
     const q = Q[qi]; if (!q) return;
     $("motd-q").innerHTML = esc(q[lang] || q.en).replace(/\*([^*]+)\*/g, "<em>$1</em>");
     $("motd-by").textContent = q.by ? `— ${L(q.by)}` : "";
-    const fx = FOXES[qi % FOXES.length], img = $("motd-fox");
-    if (!img.src.endsWith(`/${fx}.png`)) img.src = `assets/img/fox/${fx}.png`;
-    img.alt = FOX_ALT[fx][lang === "en" ? 1 : 0];
   }
   $("motd-next").addEventListener("click", () => { qi = (qi + 1) % Q.length; renderQuote(); });
 
@@ -177,44 +119,77 @@
     document.querySelectorAll(".view").forEach(v => v.hidden = v.dataset.view !== view);
     markNav();
     nav.classList.remove("open"); menu.setAttribute("aria-expanded", false);
-    // Хуудас солиход: шинэ хуудасны эхэнд (цэсний доор) очно
-    const mh = document.querySelector(".masthead"), top = mh.offsetTop + mh.offsetHeight;
-    if (el) el.scrollIntoView();
-    else if (view === "home") scrollTo(0, 0);
-    else if (scrollY > top) scrollTo(0, top);
+    // Хуудас солиход: шинэ хуудасны эхэнд очно
+    if (el) el.scrollIntoView(); else scrollTo(0, 0);
+    if (view === "home") requestAnimationFrame(() => { placeTags(); if (window.ENC_ARTS) window.ENC_ARTS.move(false, false); });
   }
   addEventListener("hashchange", route);
   window.ENC = { get lang() { return lang; }, ui: k => ui(k) };
 
   /* ───────────── Home renders ───────────── */
   const ICON = {
-    star: c => `<svg viewBox="0 0 44 44"><path d="${starPath(22, 23, 19)}" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/></svg>`,
+    star: c => `<svg viewBox="0 0 44 44"><rect x="4" y="6" width="36" height="24" rx="4" fill="none" stroke="${c}" stroke-width="4"/><path d="M22 30v8M14 40h16" stroke="${c}" stroke-width="4" stroke-linecap="round"/></svg>`,
     chart: c => `<svg viewBox="0 0 44 44"><rect x="4" y="22" width="9" height="18" rx="3" fill="${c}"/><rect x="17.5" y="12" width="9" height="28" rx="3" fill="${c}"/><rect x="31" y="4" width="9" height="36" rx="3" fill="${c}"/></svg>`,
     compass: c => `<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="${c}" stroke-width="4"/><path d="M29 15l-4.5 9.5L15 29l4.5-9.5z" fill="${c}"/></svg>`
   };
-  function renderCollage() {
-    $("collage").innerHTML = (window.HERO_PHOTOS || []).slice(0, 3).map((p, i) =>
-      `<figure class="ph ph${i}"><img src="${esc(p.src)}" alt="${esc(L(p.alt))}" style="object-position:${p.pos || "center"}"${i ? ' loading="lazy"' : ""}>${p.cap ? `<figcaption class="glass">${esc(L(p.cap))}</figcaption>` : ""}</figure>`).join("");
+  /* Hero: labels beside the four flags on the road */
+  const STEPS = () => [[{ mn: "Судалгаа", en: "Research" }, { mn: "107 сургууль", en: "107 schools" }], [{ mn: "Семинар", en: "Seminars" }, { mn: "320+ семинар", en: "320+ seminars" }],
+    [{ mn: "Боломж", en: "Opportunities" }, { mn: `${(window.OPPORTUNITIES || []).length} хөтөлбөр`, en: `${(window.OPPORTUNITIES || []).length} programmes` }], [{ mn: "Бодлого", en: "Policy" }, { mn: "Судалгааны өгүүлэл", en: "Research paper" }]];
+  function placeTags() {
+    const host = $("tags"); if (!host || host.closest("[hidden]")) return;
+    const box = host.getBoundingClientRect(), st = STEPS();
+    host.innerHTML = [...document.querySelectorAll(".hero .mk")].map(g => {
+      const i = +g.dataset.i, r = g.querySelector(".post").getBoundingClientRect(), f = g.querySelector(".flag").getBoundingClientRect();
+      return `<div class="tag glass${i % 2 ? " l" : ""}" style="left:${((i % 2 ? r.left - 16 : f.right + 6) - box.left).toFixed(0)}px;top:${(f.top - box.top).toFixed(0)}px"><b><i>0${i + 1}</i>${esc(L(st[i][0]))}</b><span>${esc(L(st[i][1]))}</span></div>`;
+    }).join("");
   }
-  function mini(t) {
-    const media = t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${t.pos || "center"}">`
-      : `<div class="cover ${t.cover || "cv-teal"}">${t.coverMascot ? `<img src="${MASCOT}" alt="">` : esc(t.coverText || "")}</div>`;
-    const ext = /^https?:/.test(t.url);
-    return `<a class="tile mini" href="${esc(t.url)}"${ext ? ' target="_blank" rel="noopener"' : ""} data-fox="news">${media}<div class="cap"><h3>${esc(L(t.h))}</h3>${t.cat ? `<span class="meta">${esc(L(t.cat))}</span>` : ""}</div></a>`;
-  }
-  function renderPeek() {
-    const team = [{ img: "assets/img/founder.jpg", pos: "center 30%", url: "#team", h: { mn: "Д. Энххүслэн", en: "Enkhkhuslen D." }, cat: { mn: "Үүсгэн байгуулагч", en: "Founder" } },
-      ...(window.TEAM || []).slice(0, 1).map(m => ({ img: m.photo, url: "#team", cover: "cv-cream", coverMascot: !m.photo, h: L(m.name) ? m.name : { mn: "Багийн гишүүн", en: "Team member" }, cat: L(m.role) ? m.role : { mn: "Удахгүй", en: "Coming soon" } }))];
-    $("peek-team").innerHTML = team.map(mini).join("");
-    $("peek-ig").innerHTML = (window.POSTS || []).filter(p => !/p5/.test(p.img)).slice(0, 3).map(p => mini({ ...p, url: "#policy" })).join("");
-    $("peek-hof").innerHTML = (window.MENTIONS || []).slice(0, 2).map(m => mini({ ...m, cat: m.pill })).join("");
-  }
+  let tagT; addEventListener("resize", () => { clearTimeout(tagT); tagT = setTimeout(() => { placeTags(); if (window.ENC_ARTS) window.ENC_ARTS.move(false, false); }, 120); });
+
+  /* Articles: three copies of the list so it loops; the card that comes to the middle pops */
+  const ARTS = () => [...(window.POSTS || []).filter(p => !/p5/.test(p.img)).map(p => ({ ...p, src: "@policybystem" })),
+    ...(window.MENTIONS || []).filter(m => m.img).map(m => ({ ...m, src: m.pill })),
+    ...(window.LINKS || []).filter(l => /doi\.org/.test(l.url)).map(l => ({ ...l, src: "Zenodo · DOI" }))];
+  window.ENC_ARTS = (function () {
+    let cur = 0, n = 0, t = 0;
+    const gap = 26;
+    function build() {
+      const list = ARTS(), track = $("arts-track"); n = list.length; if (!track || !n) return;
+      const card = (a, k) => `<a class="art${a.img ? "" : " paper"}" href="${esc(a.url)}" target="_blank" rel="noopener"${k < n || k >= 2 * n ? ' tabindex="-1" aria-hidden="true"' : ""}${a.img ? ` style="background-image:url('${esc(a.img)}')"` : ""}>
+        ${a.img ? "" : `<span class="art-cover">${window.ENC_LOGO ? window.ENC_LOGO.svg(false) : ""}</span>`}
+        <span class="art-src glass">${esc(a.src)}</span><span class="art-body"><h3>${esc(L(a.h))}</h3><span class="art-cat glass">${esc(L(a.cat))}</span></span></a>`;
+      track.innerHTML = [0, 1, 2].map(r => list.map((a, i) => card(a, r * n + i)).join("")).join("");
+      $("arts-dots").innerHTML = list.map((_, i) => `<i${i === 0 ? ' class="on"' : ""}></i>`).join("");
+      if (!cur) cur = n + 1;
+      move(false, false);
+    }
+    function move(anim = true, pop = true) {
+      const track = $("arts-track"); if (!track || !track.children.length || track.closest("[hidden]")) return;
+      const cards = track.children, cw = cards[0].offsetWidth, vw = track.parentElement.clientWidth;
+      track.style.transition = anim && !reduced ? "" : "none";
+      track.style.transform = `translateX(${(vw / 2 - cur * (cw + gap) - cw / 2).toFixed(1)}px)`;
+      [...cards].forEach((c, i) => { c.classList.toggle("on", i === cur); c.classList.remove("pop"); });
+      if (pop && !reduced) { void cards[cur].offsetWidth; cards[cur].classList.add("pop"); }
+      [...$("arts-dots").children].forEach((d, i) => d.classList.toggle("on", i === cur % n));
+      if (!anim) void track.offsetWidth;
+    }
+    function step(d) {
+      cur += d; move();
+      clearTimeout(t); t = setTimeout(() => { if (cur < n || cur >= 2 * n) { cur = n + ((cur % n) + n) % n; move(false, false); } }, 600);
+    }
+    $("arts-prev").addEventListener("click", () => step(-1));
+    $("arts-next").addEventListener("click", () => step(1));
+    // swipe on phones
+    let x0 = null;
+    $("arts-track").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    $("arts-track").addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); });
+    return { build, move };
+  })();
   function renderStory() {
     $("story").innerHTML = (window.STORY || []).map(s => `<li><b>${esc(L(s.when))}</b><p>${esc(L(s.p))}</p></li>`).join("");
     $("soon-grid").innerHTML = (window.SOON || []).map((s, i) => `<article class="soon-card"><span>${String(i + 4).padStart(2, "0")} · ${lang === "en" ? "Planned topic" : "Төлөвлөж буй сэдэв"}</span><h4>${esc(L(s.h))}</h4><p>${esc(L(s.p))}</p></article>`).join("");
   }
   function renderHome() {
-    renderCollage(); renderPeek(); renderStory();
+    renderStory(); window.ENC_ARTS.build(); placeTags();
     $("pillars").innerHTML = PILLARS.map(p => `<div class="pillar glass">${ICON[p.icon](p.c)}<h3>${esc(L(p.h))}</h3><p>${esc(L(p.p))}</p><a href="${p.href}">${esc(L(p.a))}</a></div>`).join("");
     const total = AGENDA.reduce((s, a) => s + a.min, 0);
     $("timeline").innerHTML = AGENDA.map(a => `<div style="width:${a.min / total * 100}%;background:${a.c}">${a.min >= 40 ? esc(L(a.part)) : ""}</div>`).join("");
@@ -277,7 +252,7 @@
     const list = OPPS.filter(o => (!state.f || o.f === state.f) && (!state.t || o.t === state.t) && (!state.free || isFree(o)) &&
       (!q || [o.name, o.org, o.note, o.who, o.t, o.loc, o.en && Object.values(o.en).join(" ")].join(" ").toLowerCase().includes(q)));
     $("grid").innerHTML = list.length ? list.slice(0, state.limit).map(card).join("")
-      : `<div class="empty"><img src="${FOX_LAB}" alt="">${ui("empty")}</div>`;
+      : `<div class="empty">${ui("empty")}</div>`;
     $("count").textContent = ui("count")(list.length, OPPS.length);
     const left = list.length - state.limit;
     $("more").hidden = left <= 0; $("more").textContent = ui("more")(left);
@@ -308,7 +283,7 @@
     $("members").innerHTML = (window.TEAM || []).map(m => {
       const name = L(m.name), empty = !name && !m.photo;
       return `<article class="member glass${empty ? " empty-slot" : ""}">
-        <div class="ph">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(name)}">` : `<img class="ghost" src="${MASCOT}" alt="">`}</div>
+        <div class="ph">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(name)}">` : `<span class="ghost">${LOGO()}</span>`}</div>
         <h3>${esc(name || (m.photo ? L(m.role) : ui("member")))}</h3>${name || !m.photo ? `<p class="role">${esc(L(m.role) || ui("soon"))}</p>` : ""}
         ${m.bio && L(m.bio) ? `<p class="bio">${esc(L(m.bio))}</p>` : ""}
         ${L(m.quote) ? `<p>“${esc(L(m.quote))}”</p>` : ""}</article>`;
@@ -321,8 +296,8 @@
     if (t.configKey) url = ((CFG.social || []).find(s => L(s.name) === t.configKey || s.name === t.configKey) || {}).url;
     if (!url) return "";
     const media = t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy">`
-      : `<div class="cover ${t.cover || "cv-teal"}">${t.coverMascot ? `<img src="${MASCOT}" alt="">` : esc(t.coverText || "")}</div>`;
-    return `<a class="tile ${t.size || ""}" href="${esc(url)}" target="_blank" rel="noopener" data-fox="news">${media}
+      : `<div class="cover ${t.cover || "cv-teal"}">${t.coverMascot ? `<span class="cover-logo">${LOGO()}</span>` : esc(t.coverText || "")}</div>`;
+    return `<a class="tile ${t.size || ""}" href="${esc(url)}" target="_blank" rel="noopener" >${media}
       ${t.pill ? `<span class="pill top">${esc(L(t.pill))} ↗</span>` : ""}
       <div class="cap"><span class="cat">${esc(L(t.cat))}</span><h3>${esc(L(t.h))}</h3>${t.meta ? `<span class="meta">${esc(L(t.meta))}</span>` : ""}</div></a>`;
   }
@@ -385,7 +360,7 @@
     const el = $("pf-ai"); if (!el) return;
     const pf = ui("pf");
     if (pfAI.st === "idle") { el.innerHTML = ""; return; }
-    if (pfAI.st === "loading") { el.innerHTML = `<div class="pf-ai-head"><h3>${esc(pf.aiTitle)}</h3></div><p class="pf-loading"><img src="assets/img/fox/fox-study.png" alt="">${esc(pf.loading)}</p>`; return; }
+    if (pfAI.st === "loading") { el.innerHTML = `<div class="pf-ai-head"><h3>${esc(pf.aiTitle)}</h3></div><p class="pf-loading"><span class="spin" aria-hidden="true"></span>${esc(pf.loading)}</p>`; return; }
     if (pfAI.st === "fail" || !pfAI.data) { el.innerHTML = `<div class="pf-ai-head"><h3>${esc(pf.aiTitle)}</h3></div><p class="pf-loading">${esc(pf.aiFail)} <button type="button" class="linkish" id="pf-retry">${esc(pf.retry)}</button></p>`; return; }
     const d = pfAI.data, col = (h, list, kind) => list.length ? `<section class="pf-col glass"><h3>${esc(h)}</h3><ul>${list.map(x => pfLine(kind, x)).join("")}</ul></section>` : "";
     el.innerHTML = `<div class="pf-ai-head"><h3>${esc(pf.aiTitle)}${d.field ? ` · <span>${esc(d.field)}</span>` : ""}</h3></div>
