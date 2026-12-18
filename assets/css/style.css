@@ -125,21 +125,24 @@ section{padding:80px 0;position:relative}
 .intro-skip{position:absolute;right:24px;bottom:22px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:8px;padding:8px 14px;font:500 13px var(--sans);cursor:pointer}
 
 /* ───────── Home: hero landscape ───────── */
-.hero{position:relative;margin-top:-69px;height:clamp(840px,100vh,980px);padding:0;overflow:hidden;border-bottom:1px solid var(--line);color:#fff;background:#3888ca}
+.hero{position:relative;margin-top:-69px;height:clamp(820px,100vh,940px);padding:0;overflow:hidden;border-bottom:1px solid var(--line);color:var(--head);background:#cddfee}
 .hero-pic{position:absolute;inset:0;z-index:0}
-.hero-img{display:block;width:100%;height:100%;object-fit:cover;object-position:42% 100%}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(12,42,92,.55) 0,rgba(12,42,92,.22) 36%,rgba(12,42,92,0) 52%)}
-.hero-in{position:relative;z-index:2;text-align:center;padding-top:92px}
-.kicker{display:inline-flex;align-items:center;gap:12px;font-size:13.5px;font-weight:500;opacity:.92;margin:0 0 12px}
-.kicker::before,.kicker::after{content:"";width:24px;height:2px;background:currentColor;opacity:.7}
-.hero h1{color:#fff;font-size:clamp(36px,4vw,58px);max-width:1100px;margin:0 auto 14px;text-wrap:balance;text-shadow:0 2px 18px rgba(10,30,70,.4)}
-.hero .lead{color:#fff;font-size:16.5px;line-height:1.6;max-width:820px;margin:0 auto 22px;text-shadow:0 1px 10px rgba(10,30,70,.5)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.hero .ctas .btn{background:#fff;color:#14213a;border-color:#fff;box-shadow:0 8px 22px rgba(10,30,70,.25)}
-.hero .ctas .btn.glass{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:none}
-:root[data-theme=dark] .hero-img{filter:brightness(.55) saturate(.85)}
-:root[data-theme=dark] .hero::before{background:linear-gradient(180deg,rgba(4,10,26,.7) 0,rgba(4,10,26,.3) 40%,rgba(4,10,26,0) 60%)}
-@media (max-width:640px){.hero{height:clamp(700px,100svh,900px)}.hero-in{padding-top:100px}.hero .lead{display:none}.hero-img{object-position:40% 100%}}
+.hero-img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.4) 0,rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 65%)}
+.hero-in{position:relative;z-index:2;padding-top:clamp(120px,17vh,190px)}
+.hero-name{margin:0;font:800 clamp(54px,7vw,100px)/1.02 "Montserrat",var(--sans);letter-spacing:-.045em;color:var(--head)}
+.hero-name span{display:block}
+.hero-bar{display:block;width:72px;height:4px;background:var(--f-orange);margin:22px 0 20px}
+.hero .lead{font:400 19px/1.6 "Noto Serif Display",var(--serif);max-width:620px;color:var(--head);margin:0 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ctas .btn{border-radius:3px;min-height:46px;padding:0 22px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.hero .ctas .btn.glass{background:rgba(255,255,255,.35);color:var(--head);border:1.5px solid var(--head);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-theme=dark] .hero{background:#0b1426}
+:root[data-theme=dark] .hero-img{filter:brightness(.5) saturate(.85)}
+:root[data-theme=dark] .hero::before{background:linear-gradient(90deg,rgba(4,10,26,.6) 0,rgba(4,10,26,.2) 50%,rgba(4,10,26,0) 70%)}
+:root[data-theme=dark] .hero-name,:root[data-theme=dark] .hero .lead{color:#fff}
+:root[data-theme=dark] .hero .ctas .btn.glass{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.7)}
+@media (max-width:640px){.hero{height:clamp(720px,100svh,900px)}.hero-in{padding-top:104px}.hero .lead{font-size:16px;margin-bottom:22px}.hero-bar{margin:18px 0 16px}.hero .ctas{gap:8px;flex-wrap:nowrap}.hero .ctas .btn{padding:0 14px;font-size:12px;letter-spacing:.08em}.hero-img{object-position:28% 100%}}
 
 /* Facts */
 .facts{padding:0;border-bottom:1px solid var(--line)}
