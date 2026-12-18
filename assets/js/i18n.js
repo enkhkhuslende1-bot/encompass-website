@@ -36,7 +36,6 @@ window.EN = {
   "intro.skip": "Skip",
 
   "work.title": "Our work",
-  "work.lead": "Every student should have the same information and the same chances, wherever they were born and whichever school they attend.",
   "work.1h": "Seminars",
   "work.1p": "Three seminars — career orientation, AI and digital skills, finding resources — taught by students in their own schools.",
   "work.2h": "Research",
