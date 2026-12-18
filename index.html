@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Serif+Display:ital,wght@0,400..700;1,400..500&family=Onest:wght@400..700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261218h">
+<link rel="stylesheet" href="assets/css/style.css?v=20261218i">
 <script>
   /* Тема, хэлийг анх ачаалахад шууд тохируулна (анивчихгүйн тулд) */
   try {
@@ -59,6 +59,8 @@
 <section class="hero" id="home">
   <!-- Hero: тал нутаг, нуурын эрэг дэх гэрүүд (assets/img/hero-lake.*) -->
   <picture class="hero-pic"><source srcset="assets/img/hero-lake.webp" type="image/webp"><img class="hero-img" src="assets/img/hero-lake.jpg" alt="" width="2000" height="1330"></picture>
+  <svg class="hero-grass" aria-hidden="true" focusable="false"><symbol id="tuft" viewBox="0 0 40 26"><path d="M9 22L4 9M20 22V4M31 22l5-13"/></symbol>
+    <use href="#tuft" x="8%" y="88%" width="34" height="22"/><use href="#tuft" x="34%" y="91%" width="28" height="18"/><use href="#tuft" x="61%" y="86%" width="34" height="22"/><use href="#tuft" x="87%" y="92%" width="28" height="18"/></svg>
   <div class="wrap hero-in">
     <h1 class="hero-name"><span class="hero-arrow" data-arrow aria-hidden="true"></span><span>ENCOMPASS</span><span class="hero-sub">Mongolia</span></h1>
     <i class="hero-bar" aria-hidden="true"></i>
@@ -67,6 +69,23 @@
       <a class="btn" href="https://encompass.stoic.education" target="_blank" rel="noopener" data-t="hero.cta1">Судалгаа бөглөх</a>
       <a class="btn glass" href="#about" data-t="hero.cta3">Бидний тухай</a>
     </div>
+    <!-- Цагаан тууз: уриа, нэр нь дээгүүр нь урсана (assets/js/ribbon.js) -->
+    <svg class="ribbon ribbon-d" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax meet" overflow="visible" aria-hidden="true" focusable="false">
+      <defs><filter id="rs-d" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="11" flood-color="#0a1a33" flood-opacity=".22"/></filter>
+        <path id="rp-da" d="M-600,580 C-533,580 -333,580 -200,578 C-67,576 80,574 200,570 C320,566 427,560 520,552 C613,544 692,536 760,520 C828,504 885,482 930,455 C975,428 1012,393 1030,360 C1048,327 1047,283 1035,255 C1023,227 988,197 960,190 C932,183 891,197 870,215"/><path id="rp-db" d="M960,190 C932,183 891,197 870,215 C849,233 834,272 835,300 C836,328 852,365 875,385 C898,405 934,418 970,420 C1006,422 1048,412 1090,395 C1132,378 1177,347 1220,320 C1263,293 1303,258 1350,235 C1397,212 1425,199 1500,185 C1575,171 1700,158 1800,150 C1900,142 2050,142 2100,140"/></defs>
+      <path class="band band-shadow" d="M-600,580 C-533,580 -333,580 -200,578 C-67,576 80,574 200,570 C320,566 427,560 520,552 C613,544 692,536 760,520 C828,504 885,482 930,455 C975,428 1012,393 1030,360 C1048,327 1047,283 1035,255 C1023,227 988,197 960,190 C932,183 891,197 870,215 C849,233 834,272 835,300 C836,328 852,365 875,385 C898,405 934,418 970,420 C1006,422 1048,412 1090,395 C1132,378 1177,347 1220,320 C1263,293 1303,258 1350,235 C1397,212 1425,199 1500,185 C1575,171 1700,158 1800,150 C1900,142 2050,142 2100,140" pathLength="1" stroke-width="56" filter="url(#rs-d)"/>
+      <path class="band band-a" d="M-600,580 C-533,580 -333,580 -200,578 C-67,576 80,574 200,570 C320,566 427,560 520,552 C613,544 692,536 760,520 C828,504 885,482 930,455 C975,428 1012,393 1030,360 C1048,327 1047,283 1035,255 C1023,227 988,197 960,190" pathLength="1" stroke-width="56"/><text class="rtext" font-size="25" dy=".36em"><textPath href="#rp-da" data-part="a"></textPath></text>
+      <path class="band band-b" d="M960,190 C932,183 891,197 870,215 C849,233 834,272 835,300 C836,328 852,365 875,385 C898,405 934,418 970,420 C1006,422 1048,412 1090,395 C1132,378 1177,347 1220,320 C1263,293 1303,258 1350,235 C1397,212 1425,199 1500,185 C1575,171 1700,158 1800,150 C1900,142 2050,142 2100,140" pathLength="1" stroke-width="56"/><text class="rtext" font-size="25" dy=".36em"><textPath href="#rp-db" data-part="b"></textPath></text>
+      <g class="doodle"><path d="M1074 236l20-26M1086 254l30-8M1066 222l2-30"/></g>
+    </svg>
+    <svg class="ribbon ribbon-m" viewBox="0 0 600 290" preserveAspectRatio="xMidYMax meet" overflow="visible" aria-hidden="true" focusable="false">
+      <defs><filter id="rs-m" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0a1a33" flood-opacity=".22"/></filter>
+        <path id="rp-ma" d="M-500,120 C-442,120 -250,120 -150,120 C-50,120 33,120 100,120 C167,120 213,117 250,118 C287,119 297,117 320,124 C343,131 375,142 390,158 C405,174 414,205 408,222 C402,239 372,260 352,262"/><path id="rp-mb" d="M408,222 C402,239 372,260 352,262 C332,264 298,248 288,232 C278,216 283,185 293,168 C303,151 327,139 350,131 C373,123 397,120 430,118 C463,116 488,120 550,120 C612,120 708,119 800,118 C892,117 1050,116 1100,115"/></defs>
+      <path class="band band-shadow" d="M-500,120 C-442,120 -250,120 -150,120 C-50,120 33,120 100,120 C167,120 213,117 250,118 C287,119 297,117 320,124 C343,131 375,142 390,158 C405,174 414,205 408,222 C402,239 372,260 352,262 C332,264 298,248 288,232 C278,216 283,185 293,168 C303,151 327,139 350,131 C373,123 397,120 430,118 C463,116 488,120 550,120 C612,120 708,119 800,118 C892,117 1050,116 1100,115" pathLength="1" stroke-width="42" filter="url(#rs-m)"/>
+      <path class="band band-a" d="M-500,120 C-442,120 -250,120 -150,120 C-50,120 33,120 100,120 C167,120 213,117 250,118 C287,119 297,117 320,124 C343,131 375,142 390,158 C405,174 414,205 408,222" pathLength="1" stroke-width="42"/><text class="rtext" font-size="18" dy=".36em"><textPath href="#rp-ma" data-part="a"></textPath></text>
+      <path class="band band-b" d="M408,222 C402,239 372,260 352,262 C332,264 298,248 288,232 C278,216 283,185 293,168 C303,151 327,139 350,131 C373,123 397,120 430,118 C463,116 488,120 550,120 C612,120 708,119 800,118 C892,117 1050,116 1100,115" pathLength="1" stroke-width="42"/><text class="rtext" font-size="18" dy=".36em"><textPath href="#rp-mb" data-part="b"></textPath></text>
+      <g class="doodle"><path d="M440 200l16 4M434 220l14 12M430 182l14-8"/></g>
+    </svg>
   </div>
 </section>
 
@@ -376,14 +395,15 @@
   </div>
 </footer>
 
-<script src="assets/js/logo.js?v=20261218h"></script>
-<script src="assets/js/i18n.js?v=20261218h"></script>
-<script src="assets/js/data.js?v=20261218h"></script>
-<script src="assets/js/opportunities.js?v=20261218h"></script>
-<script src="assets/js/schools.js?v=20261218h"></script>
-<script src="assets/js/paths.js?v=20261218h"></script>
-<script src="assets/js/ratings.js?v=20261218h"></script>
-<script src="assets/js/finder.js?v=20261218h"></script>
-<script src="assets/js/main.js?v=20261218h"></script>
+<script src="assets/js/logo.js?v=20261218i"></script>
+<script src="assets/js/i18n.js?v=20261218i"></script>
+<script src="assets/js/data.js?v=20261218i"></script>
+<script src="assets/js/opportunities.js?v=20261218i"></script>
+<script src="assets/js/schools.js?v=20261218i"></script>
+<script src="assets/js/paths.js?v=20261218i"></script>
+<script src="assets/js/ratings.js?v=20261218i"></script>
+<script src="assets/js/finder.js?v=20261218i"></script>
+<script src="assets/js/main.js?v=20261218i"></script>
+<script src="assets/js/ribbon.js?v=20261218i"></script>
 </body>
 </html>

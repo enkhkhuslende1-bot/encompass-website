@@ -129,11 +129,11 @@ section{padding:80px 0;position:relative}
 .intro-skip{position:absolute;right:24px;bottom:22px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:8px;padding:8px 14px;font:500 13px var(--sans);cursor:pointer}
 
 /* ───────── Home: hero landscape ───────── */
-.hero{position:relative;margin-top:-69px;height:clamp(820px,100vh,940px);padding:0;overflow:hidden;border-bottom:1px solid var(--line);color:var(--head);background:#cddfee}
+.hero{position:relative;margin-top:-69px;height:clamp(820px,100vh,1100px);padding:0;overflow:hidden;border-bottom:1px solid var(--line);color:var(--head);background:#cddfee}
 .hero-pic{position:absolute;inset:0;z-index:0}
 .hero-img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.4) 0,rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 65%)}
-.hero-in{position:relative;z-index:2;padding-top:clamp(120px,17vh,190px)}
+.hero-in{position:relative;z-index:2;padding-top:clamp(116px,15vh,180px)}
 .hero-name{position:relative;margin:0;font:800 clamp(54px,7vw,100px)/1.02 "Montserrat",var(--sans);letter-spacing:-.045em;color:var(--head)}
 .hero-name span{display:block}
 .hero-name .hero-sub{font:italic 500 .7em/1.15 "Noto Serif Display",var(--serif);letter-spacing:-.01em;margin-top:.04em}
@@ -144,12 +144,32 @@ section{padding:80px 0;position:relative}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero .ctas .btn{border-radius:999px;min-height:44px;padding:0 22px;font-size:15px;font-weight:600;letter-spacing:0;box-shadow:0 6px 18px rgba(16,32,64,.14)}
 .hero .ctas .btn.glass{background:rgba(255,255,255,.55);color:var(--head);border:1px solid rgba(255,255,255,.8);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* White ribbon over the photo: the name and the motto run along it (ribbon.js) */
+.hero-in{--rw:clamp(1150px,100vw,1650px)}
+.ribbon{position:absolute;left:50%;z-index:-1;height:auto;overflow:visible;pointer-events:none;transform:translateX(-50%)}
+.ribbon-d{width:var(--rw);aspect-ratio:1440/620;bottom:calc(-46px - var(--rw) * 45 / 1440)}
+.ribbon-m{display:none;--mw:clamp(480px,100vw,760px);width:var(--mw);aspect-ratio:600/290;bottom:calc(-46px - var(--mw) * 170 / 600)}
+.ribbon .band{fill:none;stroke:#fff;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:1}
+.ribbon .rtext{font-family:"Montserrat",var(--sans);font-weight:800;letter-spacing:.035em;fill:#101a2e;opacity:0}
+.ribbon .rtext .dot{fill:#fd8c00}
+.ribbon .doodle path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0}
+.ribbon.go .band-shadow{stroke-dashoffset:0;transition:stroke-dashoffset 1.9s cubic-bezier(.5,0,.25,1)}
+.ribbon.go .band-a{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.55,0,.25,1)}
+.ribbon.go .band-b{stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.3,0,.25,1) 1.05s}
+.ribbon.go .rtext{opacity:1;transition:opacity .6s ease 1.6s}
+.ribbon.go .doodle path{opacity:.95;transition:opacity .5s ease 1.9s}
+.hero-grass{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.hero-grass use{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;opacity:.9}
+:root[data-theme=dark] .ribbon .band{stroke:#f3efe6}
+:root[data-theme=dark] .hero-grass use{opacity:.6}
+@media (max-width:999px){.ribbon-d{display:none}.ribbon-m{display:block}}
+@media (prefers-reduced-motion:reduce){.ribbon .band{stroke-dashoffset:0}.ribbon .rtext,.ribbon .doodle path{opacity:1}}
 :root[data-theme=dark] .hero{background:#0b1426}
 :root[data-theme=dark] .hero-img{filter:brightness(.5) saturate(.85)}
 :root[data-theme=dark] .hero::before{background:linear-gradient(90deg,rgba(4,10,26,.6) 0,rgba(4,10,26,.2) 50%,rgba(4,10,26,0) 70%)}
 :root[data-theme=dark] .hero-name,:root[data-theme=dark] .hero .lead{color:#fff}
 :root[data-theme=dark] .hero .ctas .btn.glass{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)}
-@media (max-width:640px){.hero{height:clamp(720px,100svh,900px)}.hero-in{padding-top:104px}.hero .lead{font-size:16px;margin-bottom:22px}.hero-bar{margin:18px 0 16px}.hero .ctas{gap:8px;flex-wrap:nowrap}.hero .ctas .btn{padding:0 16px;font-size:14px}.hero-img{object-position:28% 100%}}
+@media (max-width:640px){.hero{height:clamp(800px,100svh,920px)}.hero-name{font-size:min(54px,13.4vw)}.hero-in{padding-top:104px}.hero .lead{font-size:16px;margin-bottom:22px}.hero-bar{margin:18px 0 16px}.hero .ctas{gap:8px;flex-wrap:nowrap}.hero .ctas .btn{padding:0 16px;font-size:14px}.hero-img{object-position:28% 100%}}
 
 /* Facts */
 .facts{padding:0;border-bottom:1px solid var(--line)}
