@@ -46,6 +46,7 @@ window.EN = {
   "work.3p": "A list of scholarships, programmes and internships open to Mongolian students.",
   "work.4h": "Policy",
   "work.4p": "The findings, published as a research paper with a DOI.",
+  "work.more": "Learn more",
 
   "arts.title": "Articles",
   "arts.lead": "From Policy by STEM and our research",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ENCOMPASS Залуучуудын Зөвлөл</title>
-<meta name="claude:search" content="Bilingual Mongolian and English website for a youth council that runs free school workshops on career orientation, digital skills and AI, and finding opportunities. The home page opens with the council's logo assembling itself, then a painted Mongolian steppe with a fox standing on a road lined with four flags for research, seminars, opportunities and policy. Below are key figures, the council's work in tabbed windows (seminars, research, opportunities, policy), and a carousel of articles in matching frosted-glass cards. Other tabs cover the seminar programme, a filterable directory of programmes and internships, a pathfinder that suggests books and courses for a career goal, the student survey, the team, the council's articles and a hall of fame. Clean white design by day, black by night, with frosted-glass menus, like an official nonprofit homepage.">
+<meta name="claude:search" content="Bilingual Mongolian and English website for a youth council that runs free school workshops on career orientation, digital skills and AI, and finding opportunities. The home page opens with the council's logo assembling itself, then a painted Mongolian steppe with a fox standing on a road lined with four flags for research, seminars, opportunities and policy. Below are key figures, four image cards for the council's work (seminars, research, opportunities, policy), and a carousel of articles in matching frosted-glass cards. Other tabs cover the seminar programme, a filterable directory of programmes and internships, a pathfinder that suggests books and courses for a career goal, the student survey, the team, the council's articles and a hall of fame. Clean white design by day, black by night, with frosted-glass menus, like an official nonprofit homepage.">
 <meta name="description" content="ENCOMPASS Залуучуудын Зөвлөл — Боловсролд тэгш боломжийг бүтээе.">
 <meta property="og:title" content="ENCOMPASS Залуучуудын Зөвлөл">
 <meta property="og:image" content="assets/img/banner.jpg">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,500..700;1,400..500&family=Onest:wght@400..700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261218b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261218c">
 <script>
   /* Тема, хэлийг анх ачаалахад шууд тохируулна (анивчихгүйн тулд) */
   try {
@@ -119,41 +119,52 @@
   <div><b>4,000+</b><span data-t="stat.4">сурагчид хүрсэн</span></div>
 </div></section>
 
-<section class="work"><div class="wrap work-in">
-  <div>
+<section class="work"><div class="wrap">
+  <div class="work-head">
     <h2 data-t="work.title">Бидний ажил</h2>
     <p data-t="work.lead">Сурагч бүр хаана төрсөн, ямар сургуульд сурч байгаагаас үл хамааран ижил мэдээлэл, ижил боломжтой байх ёстой гэж бид үздэг.</p>
   </div>
-  <!-- Таб бүхий цонх: таб бүр өөрийн цонхтой (main.js → renderWork) -->
-  <div class="wtabs" id="wtabs">
-    <div class="wtab-bar" role="tablist" aria-label="Бидний ажил">
-      <button type="button" role="tab" id="wt-1" aria-controls="wp-1" aria-selected="true" tabindex="0" style="--c:var(--f-orange)"><span class="n">01</span><span data-t="work.1h">Семинар</span></button>
-      <button type="button" role="tab" id="wt-2" aria-controls="wp-2" aria-selected="false" tabindex="-1" style="--c:var(--f-blue)"><span class="n">02</span><span data-t="work.2h">Судалгаа</span></button>
-      <button type="button" role="tab" id="wt-3" aria-controls="wp-3" aria-selected="false" tabindex="-1" style="--c:var(--f-green)"><span class="n">03</span><span data-t="work.3h">Боломжууд</span></button>
-      <button type="button" role="tab" id="wt-4" aria-controls="wp-4" aria-selected="false" tabindex="-1" style="--c:var(--f-pink)"><span class="n">04</span><span data-t="work.4h">Бодлого</span></button>
-    </div>
-    <div class="wwin">
-    <section class="wpanel" role="tabpanel" id="wp-1" aria-labelledby="wt-1" style="--c:var(--f-orange)">
-      <header class="whead"><span class="n">01</span><h3 data-t="work.1h">Семинар</h3></header>
-      <p class="wlead" data-t="work.1p">Мэргэжлийн чиг баримжаа, AI ба дижитал ур чадвар, нөөц олох гурван семинарыг сурагчид өөрсдийн сургуульд заадаг.</p>
-      <div class="wx" id="wx-1"></div>
-    </section>
-    <section class="wpanel off" role="tabpanel" id="wp-2" aria-labelledby="wt-2" style="--c:var(--f-blue)" inert>
-      <header class="whead"><span class="n">02</span><h3 data-t="work.2h">Судалгаа</h3></header>
-      <p class="wlead" data-t="work.2p">107 сургуулийн 2,567 сурагчаас байршил, сургууль, гэр бүл боломжид хэрхэн нөлөөлдгийг судалсан.</p>
-      <div class="wx" id="wx-2"></div>
-    </section>
-    <section class="wpanel off" role="tabpanel" id="wp-3" aria-labelledby="wt-3" style="--c:var(--f-green)" inert>
-      <header class="whead"><span class="n">03</span><h3 data-t="work.3h">Боломжууд</h3></header>
-      <p class="wlead" data-t="work.3p">Монгол сурагчдад нээлттэй тэтгэлэг, хөтөлбөр, дадлагын жагсаалт.</p>
-      <div class="wx" id="wx-3"></div>
-    </section>
-    <section class="wpanel off" role="tabpanel" id="wp-4" aria-labelledby="wt-4" style="--c:var(--f-pink)" inert>
-      <header class="whead"><span class="n">04</span><h3 data-t="work.4h">Бодлого</h3></header>
-      <p class="wlead" data-t="work.4p">Судалгааны үр дүнг DOI-тай эрдэм шинжилгээний өгүүлэл болгон нийтэлсэн.</p>
-      <div class="wx" id="wx-4"></div>
-    </section>
-    </div>
+  <!-- Карт бүр: зураг + гарчиг + "Дэлгэрэнгүй". Бодит зураг тавих бол style-д --img:url('assets/img/...') нэмнэ -->
+  <div class="wcards">
+    <a class="wcard" href="#seminars" style="--c:var(--f-orange)">
+      <svg class="wart" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="38" y="46" width="200" height="118" rx="6" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
+<polyline points="58,138 92,112 122,124 158,86 196,98 218,70" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="218" cy="70" r="6" fill="var(--c)"/><path d="M58 66h70M58 80h44" stroke="rgba(255,255,255,.16)" stroke-width="5" stroke-linecap="round"/>
+<path d="M120 164v20M96 184h48" stroke="rgba(255,255,255,.16)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="258" cy="150" r="13" fill="var(--c)"/><path d="M238 222c0-28 9-50 20-50s20 22 20 50z" fill="var(--c)"/><path d="M244 186l-22-22" stroke="var(--c)" stroke-width="6" stroke-linecap="round"/>
+<g fill="rgba(255,255,255,.13)"><circle cx="50" cy="228" r="13"/><path d="M28 268c0-20 10-30 22-30s22 10 22 30z"/><circle cx="110" cy="230" r="13"/><path d="M88 270c0-20 10-30 22-30s22 10 22 30z"/><circle cx="170" cy="228" r="13"/><path d="M148 268c0-20 10-30 22-30s22 10 22 30z"/></g></svg>
+      <span class="wph" aria-hidden="true"></span>
+      <span class="wtxt"><span class="n">01</span><h3 data-t="work.1h">Семинар</h3><p data-t="work.1p">Мэргэжлийн чиг баримжаа, AI ба дижитал ур чадвар, нөөц олох гурван семинарыг сурагчид өөрсдийн сургуульд заадаг.</p><span class="more" data-t="work.more">Дэлгэрэнгүй</span></span>
+    </a>
+    <a class="wcard" href="#research" style="--c:var(--f-blue)">
+      <svg class="wart" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M30 230h240M30 190h240M30 150h240M30 110h240M30 70h240" stroke="rgba(255,255,255,.07)" stroke-width="2"/>
+<g fill="rgba(255,255,255,.14)"><rect x="44" y="160" width="26" height="70" rx="4"/><rect x="82" y="120" width="26" height="110" rx="4"/><rect x="158" y="140" width="26" height="90" rx="4"/><rect x="196" y="100" width="26" height="130" rx="4"/><rect x="234" y="176" width="26" height="54" rx="4"/></g>
+<rect x="120" y="78" width="26" height="152" rx="4" fill="var(--c)"/>
+<g fill="rgba(255,255,255,.35)"><circle cx="57" cy="132" r="4"/><circle cx="95" cy="94" r="4"/><circle cx="171" cy="112" r="4"/><circle cx="209" cy="74" r="4"/><circle cx="247" cy="150" r="4"/></g>
+<circle cx="214" cy="66" r="34" fill="none" stroke="var(--c)" stroke-width="6"/><path d="M238 92l26 26" stroke="var(--c)" stroke-width="9" stroke-linecap="round"/></svg>
+      <span class="wph" aria-hidden="true"></span>
+      <span class="wtxt"><span class="n">02</span><h3 data-t="work.2h">Судалгаа</h3><p data-t="work.2p">107 сургуулийн 2,567 сурагчаас байршил, сургууль, гэр бүл боломжид хэрхэн нөлөөлдгийг судалсан.</p><span class="more" data-t="work.more">Дэлгэрэнгүй</span></span>
+    </a>
+    <a class="wcard" href="#opportunities" style="--c:var(--f-green)">
+      <svg class="wart" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="226" cy="62" r="26" fill="rgba(255,255,255,.1)"/>
+<path d="M0 150l52-50 38 30 56-64 62 60 36-26 56 50v20H0z" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.16)" stroke-width="2" stroke-linejoin="round"/>
+<path d="M0 170h300v110H0z" fill="rgba(255,255,255,.05)"/>
+<path d="M140 170h20l70 110H70z" fill="rgba(255,255,255,.12)"/><path d="M150 176v12M150 200v16M150 232v22" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>
+<g stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"><path d="M128 190v-34"/><path d="M186 196v-40"/><path d="M98 230v-52"/><path d="M220 240v-58"/></g>
+<g fill="var(--c)"><path d="M128 156l20 6-20 6z"/><path d="M186 156l22 7-22 7z"/><path d="M98 178l26 8-26 8z"/><path d="M220 182l28 9-28 9z"/></g></svg>
+      <span class="wph" aria-hidden="true"></span>
+      <span class="wtxt"><span class="n">03</span><h3 data-t="work.3h">Боломжууд</h3><p data-t="work.3p">Монгол сурагчдад нээлттэй тэтгэлэг, хөтөлбөр, дадлагын жагсаалт.</p><span class="more" data-t="work.more">Дэлгэрэнгүй</span></span>
+    </a>
+    <a class="wcard" href="#research" style="--c:var(--f-pink)">
+      <svg class="wart" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g transform="rotate(-8 150 140)"><rect x="70" y="52" width="150" height="190" rx="8" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)" stroke-width="2"/></g>
+<g transform="rotate(5 150 140)"><rect x="84" y="44" width="150" height="190" rx="8" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.16)" stroke-width="2"/></g>
+<rect x="76" y="40" width="150" height="196" rx="8" fill="#16234a" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+<path d="M96 70h92M96 88h110M96 106h80M96 140h110M96 158h96M96 176h104M96 194h70" stroke="rgba(255,255,255,.22)" stroke-width="6" stroke-linecap="round"/>
+<rect x="96" y="114" width="50" height="16" rx="8" fill="var(--c)"/>
+<circle cx="214" cy="214" r="30" fill="var(--c)"/><path d="M200 214l10 10 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="wph" aria-hidden="true"></span>
+      <span class="wtxt"><span class="n">04</span><h3 data-t="work.4h">Бодлого</h3><p data-t="work.4p">Судалгааны үр дүнг DOI-тай эрдэм шинжилгээний өгүүлэл болгон нийтэлсэн.</p><span class="more" data-t="work.more">Дэлгэрэнгүй</span></span>
+    </a>
   </div>
 </div></section>
 
@@ -390,14 +401,14 @@
   </div>
 </footer>
 
-<script src="assets/js/logo.js?v=20261218b"></script>
-<script src="assets/js/i18n.js?v=20261218b"></script>
-<script src="assets/js/data.js?v=20261218b"></script>
-<script src="assets/js/opportunities.js?v=20261218b"></script>
-<script src="assets/js/schools.js?v=20261218b"></script>
-<script src="assets/js/paths.js?v=20261218b"></script>
-<script src="assets/js/ratings.js?v=20261218b"></script>
-<script src="assets/js/finder.js?v=20261218b"></script>
-<script src="assets/js/main.js?v=20261218b"></script>
+<script src="assets/js/logo.js?v=20261218c"></script>
+<script src="assets/js/i18n.js?v=20261218c"></script>
+<script src="assets/js/data.js?v=20261218c"></script>
+<script src="assets/js/opportunities.js?v=20261218c"></script>
+<script src="assets/js/schools.js?v=20261218c"></script>
+<script src="assets/js/paths.js?v=20261218c"></script>
+<script src="assets/js/ratings.js?v=20261218c"></script>
+<script src="assets/js/finder.js?v=20261218c"></script>
+<script src="assets/js/main.js?v=20261218c"></script>
 </body>
 </html>
