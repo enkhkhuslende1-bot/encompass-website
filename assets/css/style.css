@@ -102,19 +102,19 @@ section{padding:80px 0;position:relative}
 .intro.out{opacity:0;visibility:hidden}
 .intro .mark{display:grid;justify-items:center;gap:18px}
 .intro-logo .logo-svg{width:min(42vw,200px);height:auto;overflow:visible;display:block}
-.intro .word{font:700 20px var(--sans);letter-spacing:.34em;margin-right:-.34em;color:var(--head);opacity:0;transform:translateY(8px);transition:all .6s ease .1s}
-.intro .motto{color:var(--muted);font-size:14px;opacity:0;transition:opacity .6s ease .25s}
+.intro .word{font:700 20px var(--sans);letter-spacing:.34em;margin-right:-.34em;color:var(--head);opacity:0;transform:translateY(8px);transition:all .9s ease .15s}
+.intro .motto{color:var(--muted);font-size:14px;opacity:0;transition:opacity .9s ease .45s}
 .intro.formed .word,.intro.formed .motto{opacity:1;transform:none}
 .intro .lg{transform-box:fill-box;transform-origin:center;opacity:0}
-.intro.go .lg{animation:fly .95s cubic-bezier(.2,.75,.2,1) forwards}
-.intro.go .lg-blue{--fx:-1500px;--fy:120px;--fr:-35deg;animation-delay:.05s}
-.intro.go .lg-red{--fx:-1400px;--fy:420px;--fr:-25deg;animation-delay:.18s}
-.intro.go .lg-green{--fx:1400px;--fy:-380px;--fr:30deg;animation-delay:.12s}
-.intro.go .lg-pink{--fx:1500px;--fy:-80px;--fr:35deg;animation-delay:.24s}
-.intro.go .lg-arrow{--fx:-1700px;--fy:-500px;--fr:-12deg;animation:flyin 1.05s cubic-bezier(.22,.7,.15,1) .5s forwards}
+.intro.go .lg{animation:fly 1.6s cubic-bezier(.2,.75,.2,1) forwards}
+.intro.go .lg-blue{--fx:-1500px;--fy:120px;--fr:-35deg;animation-delay:.1s}
+.intro.go .lg-red{--fx:-1400px;--fy:420px;--fr:-25deg;animation-delay:.3s}
+.intro.go .lg-green{--fx:1400px;--fy:-380px;--fr:30deg;animation-delay:.2s}
+.intro.go .lg-pink{--fx:1500px;--fy:-80px;--fr:35deg;animation-delay:.4s}
+.intro.go .lg-arrow{--fx:-1700px;--fy:-500px;--fr:-12deg;animation:flyin 1.7s cubic-bezier(.22,.7,.15,1) .85s forwards}
 @keyframes fly{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}35%{opacity:1}to{opacity:1;transform:none}}
 @keyframes flyin{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.8)}30%{opacity:1}to{opacity:1;transform:none}}
-.intro.formed .intro-logo .logo-svg{animation:logopop .5s ease}
+.intro.formed .intro-logo .logo-svg{animation:logopop .7s ease}
 @keyframes logopop{50%{transform:scale(1.06)}}
 .intro-skip{position:absolute;right:24px;bottom:22px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:8px;padding:8px 14px;font:500 13px var(--sans);cursor:pointer}
 
