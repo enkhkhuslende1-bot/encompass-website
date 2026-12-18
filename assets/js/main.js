@@ -187,8 +187,52 @@
     $("story").innerHTML = (window.STORY || []).map(s => `<li><b>${esc(L(s.when))}</b><p>${esc(L(s.p))}</p></li>`).join("");
     $("soon-grid").innerHTML = (window.SOON || []).map((s, i) => `<article class="soon-card"><span>${String(i + 4).padStart(2, "0")} · ${lang === "en" ? "Planned topic" : "Төлөвлөж буй сэдэв"}</span><h4>${esc(L(s.h))}</h4><p>${esc(L(s.p))}</p></article>`).join("");
   }
+  /* ───────────── "Бидний ажил": таб бүхий цонх ───────────── */
+  const W = {
+    sem: { mn: "Семинарууд", en: "All seminars" },
+    res: { mn: "Судалгааг үзэх", en: "See the research" },
+    survey: { mn: "Судалгаа бөглөх", en: "Take the survey" },
+    opp: { mn: "Бүх боломж", en: "All opportunities" },
+    oppN: { mn: "боломж жагсаалтад", en: "opportunities listed" },
+    fields: { mn: "чиглэл", en: "fields" },
+    stud: { mn: "сурагч оролцсон", en: "students surveyed" },
+    sch: { mn: "сургууль", en: "schools" },
+    paper: { mn: "Өгүүллийг унших", en: "Read the paper" },
+    arts: { mn: "Нийтлэл", en: "Articles" }
+  };
+  function renderWork() {
+    const btn = (href, label, cls = "", ext = false) => `<a class="btn small ${cls}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(L(label))} ${ext ? "↗" : "→"}</a>`;
+    $("wx-1").innerHTML = `<ul class="wx-list">${SEMINARS.map(s => `<li style="--c2:${s.c}"><span class="k">${s.n}</span><span><b>${esc(L(s.h))}</b><span class="d">${esc(L(s.p))}</span></span></li>`).join("")}</ul>
+      <div class="wx-btns">${btn("#seminars", W.sem)}</div>`;
+    $("wx-2").innerHTML = `<div class="wx-figs"><div><b>2,567</b><span>${esc(L(W.stud))}</span></div><div><b>107</b><span>${esc(L(W.sch))}</span></div></div>
+      <div class="wx-btns">${btn("#research", W.res)}${btn("https://encompass.stoic.education", W.survey, "ghost", true)}</div>`;
+    $("wx-3").innerHTML = `<div class="wx-figs"><div><b>${OPPORTUNITIES.length}</b><span>${esc(L(W.oppN))}</span></div><div><b>${FIELDS.length}</b><span>${esc(L(W.fields))}</span></div></div>
+      <div class="wx-chips">${FIELDS.map(f => `<a href="#opportunities"><i class="f-${f.id}"></i>${esc(lang === "en" ? f.en : f.name)}</a>`).join("")}</div>
+      <div class="wx-btns">${btn("#opportunities", W.opp)}</div>`;
+    const p = LINKS.find(x => /doi\.org/.test(x.url || ""));
+    $("wx-4").innerHTML = (p ? `<a class="wx-paper" href="${p.url}" target="_blank" rel="noopener"><small>${esc(L(p.cat))}</small><b>${esc(L(p.h))}</b><span>DOI ${esc(L(p.meta))} ↗</span></a>` : "")
+      + `<div class="wx-btns">${p ? btn(p.url, W.paper, "", true) : ""}${btn("#policy", W.arts, "ghost")}</div>`;
+  }
+  (function workTabs() {
+    const tabs = [...document.querySelectorAll("#wtabs [role=tab]")];
+    const show = (t, focus) => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; const pn = $(x.getAttribute("aria-controls")); pn.classList.toggle("off", !on); pn.inert = !on; });
+      if (focus) t.focus();
+      t.scrollIntoView({ block: "nearest", inline: "nearest" });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(t));
+      t.addEventListener("keydown", e => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); show(tabs[(i + k + tabs.length) % tabs.length], true); }
+        if (e.key === "Home") { e.preventDefault(); show(tabs[0], true); }
+        if (e.key === "End") { e.preventDefault(); show(tabs[tabs.length - 1], true); }
+      });
+    });
+  })();
+
   function renderHome() {
-    renderStory(); window.ENC_ARTS.build(); placeTags();
+    renderWork(); renderStory(); window.ENC_ARTS.build(); placeTags();
     $("pillars").innerHTML = PILLARS.map(p => `<div class="pillar glass">${ICON[p.icon](p.c)}<h3>${esc(L(p.h))}</h3><p>${esc(L(p.p))}</p><a href="${p.href}">${esc(L(p.a))}</a></div>`).join("");
     const total = AGENDA.reduce((s, a) => s + a.min, 0);
     $("timeline").innerHTML = AGENDA.map(a => `<div style="width:${a.min / total * 100}%;background:${a.c}">${a.min >= 40 ? esc(L(a.part)) : ""}</div>`).join("");

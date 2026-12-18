@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ENCOMPASS Залуучуудын Зөвлөл</title>
-<meta name="claude:search" content="Bilingual Mongolian and English website for a youth council that runs free school workshops on career orientation, digital skills and AI, and finding opportunities. The home page opens with the council's logo assembling itself, then a painted Mongolian steppe with a fox standing on a road lined with four flags for research, seminars, opportunities and policy. Below are key figures, a numbered list of the council's work, a carousel of articles that pops the centre card, and a daily quote. Other tabs cover the seminar programme, a filterable directory of programmes and internships, a pathfinder that suggests books and courses for a career goal, the student survey, the team, the council's articles and a hall of fame. Clean white design by day, black by night, with frosted-glass menus, like an official nonprofit homepage.">
+<meta name="claude:search" content="Bilingual Mongolian and English website for a youth council that runs free school workshops on career orientation, digital skills and AI, and finding opportunities. The home page opens with the council's logo assembling itself, then a painted Mongolian steppe with a fox standing on a road lined with four flags for research, seminars, opportunities and policy. Below are key figures, the council's work in tabbed windows (seminars, research, opportunities, policy), a carousel of articles that pops the centre card, and a daily quote. Other tabs cover the seminar programme, a filterable directory of programmes and internships, a pathfinder that suggests books and courses for a career goal, the student survey, the team, the council's articles and a hall of fame. Clean white design by day, black by night, with frosted-glass menus, like an official nonprofit homepage.">
 <meta name="description" content="ENCOMPASS Залуучуудын Зөвлөл — Боловсролд тэгш боломжийг бүтээе.">
 <meta property="og:title" content="ENCOMPASS Залуучуудын Зөвлөл">
 <meta property="og:image" content="assets/img/banner.jpg">
@@ -28,14 +28,14 @@
 <body>
 <!-- Нээлт: логоны сумнууд хоёр талаас нисэж ирээд нэгдэнэ (main.js → intro) -->
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="mark"><span class="intro-logo" data-logo></span><div class="word">ENCOMPASS</div><div class="motto" data-t="intro.motto">Боловсролд тэгш боломжийг бүтээе</div></div>
+  <div class="mark"><span class="intro-logo" data-logo></span><div class="word">ENCOMPASS</div><div class="sub">MONGOLIA</div><div class="motto" data-t="intro.motto">Боловсролд тэгш боломжийг бүтээе</div></div>
   <button class="intro-skip" id="intro-skip" type="button" tabindex="-1" data-t="intro.skip">Алгасах</button>
 </div>
 <a class="skip" href="#main" data-t="skip">Агуулга руу шилжих</a>
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="#home" aria-label="ENCOMPASS"><span class="brand-logo" data-logo></span><b>ENCOMPASS</b></a>
+    <a class="brand" href="#home" aria-label="ENCOMPASS"><span class="brand-logo" data-logo></span><span class="brand-txt"><b>ENCOMPASS</b><i>MONGOLIA</i></span></a>
     <nav id="nav" aria-label="Main"><ul id="nav-list"></ul></nav>
     <div class="nav-tools">
       <div class="sw" role="group" aria-label="Language"><button type="button" data-lang="mn">MN</button><button type="button" data-lang="en">EN</button></div>
@@ -124,11 +124,36 @@
     <h2 data-t="work.title">Бидний ажил</h2>
     <p data-t="work.lead">Сурагч бүр хаана төрсөн, ямар сургуульд сурч байгаагаас үл хамааран ижил мэдээлэл, ижил боломжтой байх ёстой гэж бид үздэг.</p>
   </div>
-  <div class="rows">
-    <a class="row" href="#seminars"><span class="n">01</span><span><h3 data-t="work.1h">Семинар</h3><p data-t="work.1p">Мэргэжлийн чиг баримжаа, AI ба дижитал ур чадвар, нөөц олох гурван семинарыг сурагчид өөрсдийн сургуульд заадаг.</p></span><span class="ar" aria-hidden="true">→</span></a>
-    <a class="row" href="#research"><span class="n">02</span><span><h3 data-t="work.2h">Судалгаа</h3><p data-t="work.2p">107 сургуулийн 2,567 сурагчаас байршил, сургууль, гэр бүл боломжид хэрхэн нөлөөлдгийг судалсан.</p></span><span class="ar" aria-hidden="true">→</span></a>
-    <a class="row" href="#opportunities"><span class="n">03</span><span><h3 data-t="work.3h">Боломжууд</h3><p data-t="work.3p">Монгол сурагчдад нээлттэй тэтгэлэг, хөтөлбөр, дадлагын жагсаалт.</p></span><span class="ar" aria-hidden="true">→</span></a>
-    <a class="row" href="#research"><span class="n">04</span><span><h3 data-t="work.4h">Бодлого</h3><p data-t="work.4p">Судалгааны үр дүнг DOI-тай эрдэм шинжилгээний өгүүлэл болгон нийтэлсэн.</p></span><span class="ar" aria-hidden="true">→</span></a>
+  <!-- Таб бүхий цонх: таб бүр өөрийн цонхтой (main.js → renderWork) -->
+  <div class="wtabs" id="wtabs">
+    <div class="wtab-bar" role="tablist" aria-label="Бидний ажил">
+      <button type="button" role="tab" id="wt-1" aria-controls="wp-1" aria-selected="true" tabindex="0" style="--c:var(--f-orange)"><span class="n">01</span><span data-t="work.1h">Семинар</span></button>
+      <button type="button" role="tab" id="wt-2" aria-controls="wp-2" aria-selected="false" tabindex="-1" style="--c:var(--f-blue)"><span class="n">02</span><span data-t="work.2h">Судалгаа</span></button>
+      <button type="button" role="tab" id="wt-3" aria-controls="wp-3" aria-selected="false" tabindex="-1" style="--c:var(--f-green)"><span class="n">03</span><span data-t="work.3h">Боломжууд</span></button>
+      <button type="button" role="tab" id="wt-4" aria-controls="wp-4" aria-selected="false" tabindex="-1" style="--c:var(--f-pink)"><span class="n">04</span><span data-t="work.4h">Бодлого</span></button>
+    </div>
+    <div class="wwin">
+    <section class="wpanel" role="tabpanel" id="wp-1" aria-labelledby="wt-1" style="--c:var(--f-orange)">
+      <header class="whead"><span class="n">01</span><h3 data-t="work.1h">Семинар</h3></header>
+      <p class="wlead" data-t="work.1p">Мэргэжлийн чиг баримжаа, AI ба дижитал ур чадвар, нөөц олох гурван семинарыг сурагчид өөрсдийн сургуульд заадаг.</p>
+      <div class="wx" id="wx-1"></div>
+    </section>
+    <section class="wpanel off" role="tabpanel" id="wp-2" aria-labelledby="wt-2" style="--c:var(--f-blue)" inert>
+      <header class="whead"><span class="n">02</span><h3 data-t="work.2h">Судалгаа</h3></header>
+      <p class="wlead" data-t="work.2p">107 сургуулийн 2,567 сурагчаас байршил, сургууль, гэр бүл боломжид хэрхэн нөлөөлдгийг судалсан.</p>
+      <div class="wx" id="wx-2"></div>
+    </section>
+    <section class="wpanel off" role="tabpanel" id="wp-3" aria-labelledby="wt-3" style="--c:var(--f-green)" inert>
+      <header class="whead"><span class="n">03</span><h3 data-t="work.3h">Боломжууд</h3></header>
+      <p class="wlead" data-t="work.3p">Монгол сурагчдад нээлттэй тэтгэлэг, хөтөлбөр, дадлагын жагсаалт.</p>
+      <div class="wx" id="wx-3"></div>
+    </section>
+    <section class="wpanel off" role="tabpanel" id="wp-4" aria-labelledby="wt-4" style="--c:var(--f-pink)" inert>
+      <header class="whead"><span class="n">04</span><h3 data-t="work.4h">Бодлого</h3></header>
+      <p class="wlead" data-t="work.4p">Судалгааны үр дүнг DOI-тай эрдэм шинжилгээний өгүүлэл болгон нийтэлсэн.</p>
+      <div class="wx" id="wx-4"></div>
+    </section>
+    </div>
   </div>
 </div></section>
 
@@ -348,7 +373,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <a class="brand" href="#home"><span class="brand-logo" data-logo></span><span><b>ENCOMPASS</b><small data-t="tagline">Залуучуудын Зөвлөл</small></span></a>
+      <a class="brand" href="#home"><span class="brand-logo" data-logo></span><span class="brand-txt"><b>ENCOMPASS</b><i>MONGOLIA</i><small data-t="tagline">Залуучуудын Зөвлөл</small></span></a>
       <p data-t="foot.motto">Боловсролд тэгш боломжийг бүтээе.</p>
     </div>
     <div>
