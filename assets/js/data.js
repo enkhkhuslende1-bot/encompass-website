@@ -127,7 +127,11 @@ window.SOON = [
 
 // ── Баг ── (photo хоосон бол сахиус үнэг харагдана)
 window.TEAM = [
-  { name: { mn: "", en: "" }, role: { mn: "", en: "" }, quote: { mn: "", en: "" }, photo: "" },
+  { name: { mn: "", en: "" },
+    role: { mn: "Хамтран үүсгэн байгуулагч", en: "Co-founder" },
+    bio: { mn: "ENCOMPASS-ын судалгааны вэбсайтыг (encompass.stoic.education) бүтээсэн. Түүний түүх манай \"Нөөц олох, ашиглах\" семинарын кейс судалгааны картуудын нэг. Ширээний теннисний тамирчин.",
+           en: "Built the ENCOMPASS survey website (encompass.stoic.education). Her story is one of the real-student case-study cards in our \"Finding & using resources\" seminar. She is also a table tennis athlete." },
+    quote: { mn: "", en: "" }, photo: "assets/img/team/cofounder.jpg" },
   { name: { mn: "", en: "" }, role: { mn: "", en: "" }, quote: { mn: "", en: "" }, photo: "" }
 ];
 

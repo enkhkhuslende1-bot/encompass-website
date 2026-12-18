@@ -100,10 +100,6 @@ window.EN = {
   "path.label": "Your goal",
   "path.ph": "e.g. I want to be an engineer in Mongolia",
   "path.go": "Find my path",
-  "nav.wish": "Wishing well",
-  "wish.eyebrow": "Wishing well",
-  "wish.title": "Toss your wish into the well",
-  "wish.lead": "Write your wish on the coin and toss it in. Answer a few questions to find out what's in the way, then get daily reminders that help you remember your wish and make it happen."
 };
 
 // JS-ээр зурагддаг хэсгүүдийн жижиг үгс

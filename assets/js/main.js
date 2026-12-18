@@ -28,15 +28,24 @@
     const svg = $("sky"), w = innerWidth, h = innerHeight, dark = root.dataset.theme === "dark", r = rng(7);
     const n = Math.round(w * h / (dark ? 16000 : 22000));
     const cols = dark ? ["#f6c731", "#ffe28a", "#f6c731"] : ["#f7c948", "#f4a3c4", "#ffd979"];
-    let out = dark ? `<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glow)">` : "<g>";
-    const pts = [];
+    // Twinkling stars sit in their own layer without the glow filter, so animating them stays cheap.
+    let out = `<g class="sky-move">`;
     for (let i = 0; i < n; i++) {
-      const x = r() * w, y = r() * h, s = 3 + r() * (dark ? 8 : 10), c = cols[i % cols.length], o = (dark ? .45 : .5) + r() * .45;
-      pts.push([x, y]);
+      const x = r() * w, y = r() * h, s = 3 + r() * (dark ? 8 : 10), c = cols[i % cols.length], o = (dark ? .5 : .5) + r() * .45;
+      const anim = `--o:${o.toFixed(2)};--d:${(2.6 + r() * 4).toFixed(1)}s;--dl:-${(r() * 6).toFixed(1)}s`;
       out += r() < .7
-        ? `<path d="${starPath(x, y, s)}" fill="${c}" opacity="${o.toFixed(2)}" stroke="${c}" stroke-width="${(s / 4).toFixed(1)}" stroke-linejoin="round"/>`
-        : `<path d="${sparkle(x, y, s)}" fill="${c}" opacity="${o.toFixed(2)}"/>`;
+        ? `<path class="tw" style="${anim}" d="${starPath(x, y, s)}" fill="${c}" stroke="${c}" stroke-width="${(s / 4).toFixed(1)}" stroke-linejoin="round"/>`
+        : `<path class="tw sp" style="${anim}" d="${sparkle(x, y, s)}" fill="${c}"/>`;
     }
+    out += "</g>";
+    if (dark) {
+      // a shooting star now and then
+      out += `<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4c2" stop-opacity="0"/><stop offset="1" stop-color="#fff4c2"/></linearGradient>
+        <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+      [[.78, .06, 0], [.42, .12, 6.5]].forEach(([a, b, dl]) => { const x = a * w, y = b * h;
+        out += `<g class="shoot" style="--sdl:${dl}s"><line x1="${(x - 120).toFixed(0)}" y1="${(y - 50).toFixed(0)}" x2="${x.toFixed(0)}" y2="${y.toFixed(0)}" stroke="url(#sg)" stroke-width="2" stroke-linecap="round"/></g>`; });
+      out += `<g filter="url(#glow)" class="sky-move">`;
+    } else out += "<g>";
     if (dark) { // tiny dust
       for (let i = 0; i < n * 1.5; i++) out += `<circle cx="${(r() * w).toFixed(0)}" cy="${(r() * h).toFixed(0)}" r="${(r() * 1.2 + .4).toFixed(1)}" fill="#fff4c2" opacity="${(r() * .5 + .2).toFixed(2)}"/>`;
       // a small constellation in the top-right
@@ -69,6 +78,15 @@
   }
   document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.setTheme)));
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawSky, 150); });
+  // stars drift a little with the mouse (desktop only)
+  if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let raf = 0;
+    addEventListener("pointermove", e => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0;
+        root.style.setProperty("--mx", ((e.clientX / innerWidth) - .5).toFixed(3)); root.style.setProperty("--my", ((e.clientY / innerHeight) - .5).toFixed(3)); });
+    }, { passive: true });
+  }
 
   /* ───────────── Language ───────────── */
   const MN = {}; // original Mongolian HTML, captured once
@@ -95,7 +113,6 @@
     { id: "seminars", mn: "Семинар", en: "Seminars" },
     { id: "opportunities", mn: "Боломжууд", en: "Opportunities" },
     { id: "path", mn: "Замаа ол", en: "Find your path" },
-    { id: "wish", mn: "Хүслийн худаг", en: "Wishing well" },
     { id: "research", mn: "Судалгаа", en: "Research" },
     { id: "team", mn: "Баг", en: "Team" },
     { id: "policy", mn: "Policy by STEM", en: "Policy by STEM" },
@@ -149,7 +166,7 @@
   $("motd-next").addEventListener("click", () => { qi = (qi + 1) % Q.length; renderQuote(); });
 
   /* ───────────── Router ───────────── */
-  const VIEWS = ["home", "about", "seminars", "opportunities", "path", "wish", "research", "team", "policy", "featured"];
+  const VIEWS = ["home", "about", "seminars", "opportunities", "path", "research", "team", "policy", "featured"];
   const menu = $("menu"), nav = $("nav");
   menu.addEventListener("click", () => menu.setAttribute("aria-expanded", nav.classList.toggle("open")));
   function route() {
@@ -289,10 +306,11 @@
   /* ───────────── Team ───────────── */
   function renderTeam() {
     $("members").innerHTML = (window.TEAM || []).map(m => {
-      const name = L(m.name), empty = !name;
+      const name = L(m.name), empty = !name && !m.photo;
       return `<article class="member glass${empty ? " empty-slot" : ""}">
         <div class="ph">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(name)}">` : `<img class="ghost" src="${MASCOT}" alt="">`}</div>
-        <h3>${esc(name || ui("member"))}</h3><p>${esc(L(m.role) || ui("soon"))}</p>
+        <h3>${esc(name || (m.photo ? L(m.role) : ui("member")))}</h3>${name || !m.photo ? `<p class="role">${esc(L(m.role) || ui("soon"))}</p>` : ""}
+        ${m.bio && L(m.bio) ? `<p class="bio">${esc(L(m.bio))}</p>` : ""}
         ${L(m.quote) ? `<p>“${esc(L(m.quote))}”</p>` : ""}</article>`;
     }).join("");
   }
@@ -452,7 +470,7 @@
     else if (e.target.id === "pf-retry") { pfAI.key = ""; runAI(); }
   });
 
-  function renderAll() { renderNav(); renderQuote(); renderHome(); renderOpps(); renderTeam(); renderTiles(); renderSocial(); renderPath(); if (window.renderWish) window.renderWish(); }
+  function renderAll() { renderNav(); renderQuote(); renderHome(); renderOpps(); renderTeam(); renderTiles(); renderSocial(); renderPath(); }
 
   setTheme(root.dataset.theme === "dark" ? "dark" : "light");
   setLang(lang);

@@ -16,7 +16,6 @@
     news:     { mn: ["Энэ мэдээг уншаарай!", "Шинэ пост! 👀", "Энэ их сонирхолтой!"], en: ["Read this one!", "New post! 👀", "This one's really interesting!"] },
     join:     { mn: ["Бидэнтэй нэгдээч!"], en: ["Come join us!"] },
     opp:      { mn: ["Энэ боломжийг хараарай!", "Хугацаа нь хэзээ дуусах вэ? 👀"], en: ["Check out this opportunity!", "When's the deadline? 👀"] },
-    wish:     { mn: ["Өнөөдрийн уншлага чинь бэлэн боллоо ✨", "Цуваагаа бүү тасал! 🔥"], en: ["Your reading for today is ready ✨", "Don't break your streak! 🔥"] },
     btn:      { mn: ["Энийг дараад үз!"], en: ["Try clicking this!"] }
   };
   const pick = a => a[Math.floor(Math.random() * a.length)];
