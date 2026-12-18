@@ -21,10 +21,8 @@
     document.documentElement.dataset.theme = t;
     var l = localStorage.getItem("enc-lang"); if (l) document.documentElement.lang = l;
   } catch (e) { document.documentElement.dataset.theme = "light"; }
-  /* Лого угсрах эхлэлийн хөдөлгөөн: нэг удаагийн зочлолд нэг л удаа */
-  try {
-    if (!sessionStorage.getItem("enc-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro-on");
-  } catch (e) {}
+  /* Лого угсрах эхлэлийн хөдөлгөөн: сайт нээгдэх бүрт */
+  document.documentElement.classList.add("intro-on");
 </script>
 </head>
 <body>

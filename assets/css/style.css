@@ -496,4 +496,4 @@ details.schools summary{cursor:pointer;padding:18px 20px;font-weight:600;min-hei
 .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:720px){.foot-in{grid-template-columns:1fr}}
 
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.intro .lg{opacity:1}}

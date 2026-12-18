@@ -26,12 +26,11 @@
   (function intro() {
     const el = $("intro");
     if (!root.classList.contains("intro-on")) { el.remove(); return; }
-    try { sessionStorage.setItem("enc-intro", "1"); } catch (e) {}
     const timers = [];
     const done = () => { timers.forEach(clearTimeout); el.classList.add("out"); root.classList.remove("intro-on"); placeTags(); setTimeout(() => el.remove(), 700); };
     requestAnimationFrame(() => el.classList.add("go"));
-    timers.push(setTimeout(() => el.classList.add("formed"), 1650));
-    timers.push(setTimeout(done, 2900));
+    timers.push(setTimeout(() => el.classList.add("formed"), reduced ? 0 : 1650));
+    timers.push(setTimeout(done, reduced ? 1400 : 2900));
     $("intro-skip").addEventListener("click", done);
     addEventListener("keydown", function k(e) { if (e.key === "Escape") { done(); removeEventListener("keydown", k); } });
   })();
