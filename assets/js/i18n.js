@@ -27,11 +27,11 @@ window.EN = {
 
   "hero.eyebrow": "ENCOMPASS: Empowering Mongolia's youth through data &amp; policy",
   "hero.title": "Creating equal opportunities in education",
+  "hero.kicker": "21 provinces · 9 districts · since 2025",
   "hero.lead": "134 student leads in 21 provinces and 9 districts have reached 4,000+ students through 320+ free seminars.",
   "hero.cta1": "Take the youth survey",
   "hero.cta2": "Explore seminars",
   "hero.paper": "Research paper",
-  "hero.kicker": "ENCOMPASS · Youth Council",
   "hero.cta3": "About us",
   "intro.motto": "Creating equal opportunities in education",
   "intro.skip": "Skip",

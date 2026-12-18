@@ -131,42 +131,52 @@ section{padding:80px 0;position:relative}
 /* ───────── Home: hero in the banner's style (indigo, orange, red, sky blue; geometric tiles) ───────── */
 .hero{--m-navy:#0d076e;--m-orange:#ff8a00;--m-red:#ee1818;--m-blue:#10b5f5;--m-bg:#ffffff;--hh:clamp(640px,88vh,960px);
   position:relative;margin-top:-69px;height:var(--hh);padding:0;overflow:hidden;border-bottom:1px solid var(--line);background:var(--m-bg);color:var(--m-navy)}
-.hero-in{position:relative;z-index:2;padding-top:calc(69px + clamp(56px,11vh,120px))}
-.hero-in>*{max-width:min(600px,calc(100vw - var(--artw) - 96px))}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:69px;padding-bottom:20px}
+.hero-in>*{max-width:min(640px,calc(100vw - var(--artw) - 96px))}
 .hero{--artw:min(44vw,calc((var(--hh) - 69px) * .8))}
-.hero-name{position:relative;margin:0;font:800 clamp(52px,6.4vw,96px)/1.02 "Montserrat",var(--sans);letter-spacing:-.045em;color:var(--m-navy)}
-.hero-name span{display:block}
-.hero-name .hero-sub{font:italic 500 .7em/1.15 "Noto Serif Display",var(--serif);letter-spacing:-.01em;margin-top:.04em}
-.hero-name .hero-arrow{position:absolute;left:-.32em;top:-.4em;width:.58em;line-height:0}
-.hero-arrow .arrow-svg{display:block;width:100%;height:auto}
-.hero-bar{display:block;width:72px;height:4px;background:var(--m-orange);margin:22px 0 20px}
-.hero .lead{font:400 18.5px/1.6 "Noto Serif Display",var(--serif);color:var(--ink);margin:0 0 28px;max-width:520px}
+/* the banner's lockup: logo, ENCOMPASS, rule + Youth Council, motto */
+.hero-kicker{margin:0 0 26px;font:500 14px/1 "Oswald",var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--m-orange)}
+.lockup{display:flex;align-items:center;gap:clamp(14px,1.8vw,26px)}
+.lockup-logo{flex:none;width:clamp(78px,8.6vw,128px);line-height:0}
+.lockup-logo .logo-svg{display:block;width:100%;height:auto}
+.lockup-txt{display:inline-grid;min-width:0}
+.lockup-name{margin:0;font:700 clamp(64px,7.4vw,112px)/.9 "Oswald",var(--sans);letter-spacing:.005em;color:var(--m-navy);text-transform:uppercase}
+.lockup-sub{display:flex;align-items:center;gap:12px;margin:.5em 0 0;font:600 clamp(19px,2vw,30px)/1 "Oswald",var(--sans);letter-spacing:.01em;text-transform:uppercase;color:var(--m-navy);white-space:nowrap}
+.lockup-sub i{flex:1;height:3px;background:var(--m-navy);min-width:24px}
+.lockup-motto{justify-self:start;margin:.45em 0 0;font:400 clamp(14px,1.42vw,21px)/1.1 "Oswald",var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--m-navy);white-space:nowrap;margin-right:-1em}
+.hero .lead{font:400 17px/1.65 var(--sans);color:var(--muted);margin:34px 0 30px;max-width:480px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .ctas .btn{border-radius:999px;min-height:46px;padding:0 24px;font-size:15px;font-weight:600;background:var(--m-navy);border-color:var(--m-navy);color:#fff}
-.hero .ctas .btn.ghost{background:transparent;color:var(--m-navy);border:1.5px solid rgba(13,7,110,.28)}
-.hero .ctas .btn.ghost:hover{border-color:var(--m-navy)}
+.hero .ctas{align-items:center;gap:26px}
+.hero .ctas .btn{border-radius:10px;min-height:50px;padding:0 24px;font:600 15.5px var(--sans);background:var(--m-navy);border-color:var(--m-navy);color:#fff}
+.hero .ctas .btn.go::after{content:"→";margin-left:4px;transition:transform .2s}
+.hero .ctas .btn.go:hover::after{transform:translateX(4px)}
+.btn-link{font:600 15.5px var(--sans);color:var(--m-navy);text-decoration:none;border-bottom:2px solid var(--m-orange);padding-bottom:3px}
+.btn-link:hover{color:var(--m-orange)}
+:root:not(.intro-on) .hero-in>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+:root:not(.intro-on) .hero-in>:nth-child(2){animation-delay:.08s}
+:root:not(.intro-on) .hero-in>:nth-child(3){animation-delay:.18s}
+:root:not(.intro-on) .hero-in>:nth-child(4){animation-delay:.26s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* geometric mosaic on the right, bleeding off the edge */
 .hero-art{position:absolute;right:0;top:69px;z-index:1;width:var(--artw);height:calc(100% - 69px);display:block}
 .hero-art.art-m{display:none}
 .hero-art .t{transform-box:fill-box;transform-origin:center}
 :root:not(.intro-on) .hero-art .t{animation:tilein .7s cubic-bezier(.3,1.35,.5,1) calc(var(--i) * 70ms) both}
 @keyframes tilein{from{opacity:0;transform:scale(.2) rotate(-20deg)}to{opacity:1;transform:none}}
-.hero-icons{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.hero-icons use{fill:none;stroke:#d5d8e3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme=dark] .hero{--m-bg:#06051a;--m-navy:#3a30d9;border-bottom-color:var(--line)}
-:root[data-theme=dark] .hero-name,:root[data-theme=dark] .hero .lead{color:#fff}
+:root[data-theme=dark] .lockup-name,:root[data-theme=dark] .lockup-sub,:root[data-theme=dark] .lockup-motto{color:#fff}
+:root[data-theme=dark] .lockup-sub i{background:#fff}
+:root[data-theme=dark] .hero .lead{color:var(--muted)}
+:root[data-theme=dark] .btn-link{color:#fff}
 :root[data-theme=dark] .hero .ctas .btn{background:#fff;border-color:#fff;color:#06051a}
-:root[data-theme=dark] .hero .ctas .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-:root[data-theme=dark] .hero-icons use{stroke:rgba(255,255,255,.1)}
-@media (max-width:1100px){.hero-icons{display:none}}
 @media (max-width:860px){
   .hero{height:auto}
-  .hero-in{padding-top:calc(69px + 48px);padding-bottom:44px}
+  .hero-in{height:auto;display:block;padding-top:calc(69px + 48px);padding-bottom:44px}
   .hero-in>*{max-width:600px}
   .hero-art.art-d{display:none}
   .hero-art.art-m{display:block;position:relative;top:auto;width:100%;height:auto;aspect-ratio:3/1}
 }
-@media (max-width:640px){.hero-name{font-size:min(54px,13.4vw)}.hero-in{padding-top:calc(69px + 36px);padding-bottom:36px}.hero .lead{font-size:16px;margin-bottom:22px}.hero-bar{margin:18px 0 16px}.hero .ctas{gap:8px;flex-wrap:nowrap}.hero .ctas .btn{padding:0 18px;font-size:14px}}
+@media (max-width:640px){.hero-in{padding-top:calc(69px + 34px);padding-bottom:34px}.hero-kicker{font-size:12px;letter-spacing:.18em;margin-bottom:20px}.lockup{gap:12px}.lockup-logo{width:clamp(50px,14vw,66px)}.lockup-name{font-size:clamp(44px,13.4vw,62px)}.lockup-sub{font-size:clamp(14px,4.2vw,18px);gap:8px}.lockup-sub i{height:2px}.lockup-motto{font-size:clamp(10.5px,3.2vw,13.5px)}.hero .lead{font-size:15.5px;margin:24px 0 24px}.hero .ctas{gap:20px}.hero .ctas .btn{padding:0 18px;font-size:14.5px;min-height:48px}}
 @media (prefers-reduced-motion:reduce){.hero-art .t{animation:none!important;opacity:1}}
 
 /* Facts */

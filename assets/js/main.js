@@ -437,4 +437,20 @@
   setTheme(root.dataset.theme === "dark" ? "dark" : "light");
   setLang(lang);
   route();
+
+  // Hero lockup: spread the motto's letters so it is exactly as wide as ENCOMPASS, as on the banner
+  (function fitMotto() {
+    const name = document.querySelector(".lockup-name"), motto = document.querySelector(".lockup-motto");
+    if (!name || !motto) return;
+    const fit = () => {
+      motto.style.letterSpacing = "0px";
+      const want = name.getBoundingClientRect().width, have = motto.scrollWidth, n = motto.textContent.trim().length;
+      if (!want || n < 2) return;
+      motto.style.letterSpacing = Math.max(0, (want - have) / (n - 1)) + "px";
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 120); });
+    new MutationObserver(fit).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  })();
 }

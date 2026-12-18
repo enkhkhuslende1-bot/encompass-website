@@ -1,7 +1,6 @@
 // ENCOMPASS logo as three whole arrows (no blue background):
 // lg-n1 green+red needle, lg-n2 pink+blue needle, lg-arrow the orange arrow.
 // In the intro two more copies of the orange arrow (lg-a2, lg-a3) fly in and land on it.
-// [data-arrow] elements get the orange arrow alone (the hero title uses it).
 // Day: black outlines on white. Night: white outlines on black.
 // Fills every element with a data-logo attribute; main.js calls ENC_LOGO.paint() when the theme changes.
 (function () {
@@ -9,9 +8,6 @@
     const bg = dark ? "#000" : "#fff", line = dark ? "#fff" : "#111";
     return `<polygon points="121,148 422,291 316,303 327,408" fill="${line}" stroke="${bg}" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="12" paint-order="stroke"/>
 <polygon points="177,184 389,286 313,293" fill="#fd8c00"/><polygon points="170,195 307,302 316,378" fill="#fd8c00"/>`;
-  }
-  function arrowSVG(dark) {
-    return `<svg class="arrow-svg" viewBox="105 132 333 292" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">${arrowShape(dark)}</svg>`;
   }
   function logoSVG(dark, intro) {
     const line = dark ? "#fff" : "#111", arrow = arrowShape(dark);
@@ -24,8 +20,7 @@
   function paint() {
     const dark = document.documentElement.dataset.theme === "dark";
     document.querySelectorAll("[data-logo]").forEach(el => { el.innerHTML = logoSVG(dark, !!el.closest(".intro")); });
-    document.querySelectorAll("[data-arrow]").forEach(el => { el.innerHTML = arrowSVG(dark); });
   }
-  window.ENC_LOGO = { svg: logoSVG, arrow: arrowSVG, paint };
+  window.ENC_LOGO = { svg: logoSVG, paint };
   paint();
 })();
