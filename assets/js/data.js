@@ -132,7 +132,11 @@ window.TEAM = [
     bio: { mn: "ENCOMPASS-ын судалгааны вэбсайтыг (encompass.stoic.education) бүтээсэн. Түүний түүх манай \"Нөөц олох, ашиглах\" семинарын кейс судалгааны картуудын нэг. Ширээний теннисний тамирчин.",
            en: "Built the ENCOMPASS survey website (encompass.stoic.education). Her story is one of the real-student case-study cards in our \"Finding & using resources\" seminar. She is also a table tennis athlete." },
     quote: { mn: "", en: "" }, photo: "assets/img/team/cofounder.jpg" },
-  { name: { mn: "", en: "" }, role: { mn: "", en: "" }, quote: { mn: "", en: "" }, photo: "" }
+  { name: { mn: "Ө. Баярмагнай", en: "Bayarmagnai Usukhgerel" },
+    role: { mn: "Дата шинжээч", en: "Data analyst" },
+    bio: { mn: "\"Location, School, or Family?\" судалгааны өгүүлэлд хувь нэмэр оруулсан: суурь мэдээллийг судалж, судалгааны датаг хэрхэн ашиглаж, өгүүлэлдээ шингээхийг тодорхойлоход тусалсан.",
+           en: "Contributed to our research paper \"Location, School, or Family?\": he researched background information and worked out how to use the survey data and build it into the paper." },
+    quote: { mn: "", en: "" }, photo: "assets/img/team/bayarmagnai.jpg" }
 ];
 
 // ── Policy by STEM Instagram постууд ── (url-д постын холбоосыг тавьбал шууд тэр пост руу орно)
