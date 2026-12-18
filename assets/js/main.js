@@ -176,8 +176,23 @@
     $("story").innerHTML = (window.STORY || []).map(s => `<li><b>${esc(L(s.when))}</b><p>${esc(L(s.p))}</p></li>`).join("");
     $("soon-grid").innerHTML = (window.SOON || []).map((s, i) => `<article class="soon-card"><span>${String(i + 4).padStart(2, "0")} · ${lang === "en" ? "Planned topic" : "Төлөвлөж буй сэдэв"}</span><h4>${esc(L(s.h))}</h4><p>${esc(L(s.p))}</p></article>`).join("");
   }
+  /* Seminar photos under "Our work": first 8, the button opens the rest */
+  let galOpen = false;
+  function renderGallery() {
+    const g = window.GALLERY || [], host = $("gal"); if (!host) return;
+    const en = lang === "en";
+    host.innerHTML = g.map((p, i) => `<figure class="gph"${!galOpen && i >= 8 ? " hidden" : ""}><img src="${p.img}" alt="${esc(L(p.place))}, ${esc(L(p.school))}" loading="lazy" decoding="async" width="476" height="297"><figcaption><b>${esc(L(p.place))}</b><span>${esc(L(p.school))}</span></figcaption></figure>`).join("");
+    $("gal-count").textContent = en ? `${g.length} schools` : `${g.length} сургууль`;
+    const b = $("gal-more"); b.hidden = g.length <= 8; b.setAttribute("aria-expanded", String(galOpen));
+    b.textContent = galOpen ? (en ? "Show fewer" : "Хураах") : (en ? `See all ${g.length} photos` : `Бүх ${g.length} зургийг харах`);
+  }
+  document.addEventListener("click", e => {
+    if (e.target.id !== "gal-more") return;
+    galOpen = !galOpen; renderGallery();
+    if (!galOpen) $("gal").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
   function renderHome() {
-    renderStory(); window.ENC_ARTS.build(); placeTags();
+    renderStory(); renderGallery(); window.ENC_ARTS.build(); placeTags();
     $("pillars").innerHTML = PILLARS.map(p => `<div class="pillar glass">${ICON[p.icon](p.c)}<h3>${esc(L(p.h))}</h3><p>${esc(L(p.p))}</p><a href="${p.href}">${esc(L(p.a))}</a></div>`).join("");
     const total = AGENDA.reduce((s, a) => s + a.min, 0);
     $("timeline").innerHTML = AGENDA.map(a => `<div style="width:${a.min / total * 100}%;background:${a.c}${/orange|blue/.test(a.c) ? ";color:#0d076e" : ""}">${a.min >= 40 ? esc(L(a.part)) : ""}</div>`).join("");

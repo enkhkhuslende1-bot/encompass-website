@@ -36,6 +36,7 @@ window.EN = {
   "intro.skip": "Skip",
 
   "work.title": "Our work",
+  "gal.title": "From our seminars",
   "work.1h": "Seminars",
   "work.1p": "Three seminars — career orientation, AI and digital skills, finding resources — taught by students in their own schools.",
   "work.2h": "Research",

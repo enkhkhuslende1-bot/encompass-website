@@ -185,3 +185,24 @@ window.LINKS = [
     cat: { mn: "Instagram", en: "Instagram" },
     h: { mn: "ENCOMPASS Залуучуудын Зөвлөл", en: "ENCOMPASS Youth Council" } }
 ];
+
+/* Seminar photos from @encompass_youth_council posts (photo part only), shown under "Our work" */
+window.GALLERY = [
+  { img: "assets/img/seminars/s01.jpg", place: { mn: "Увс аймаг", en: "Uvs province" }, school: { mn: "Тэс сумын ЕБС", en: "Tes soum school" } },
+  { img: "assets/img/seminars/s02.jpg", place: { mn: "Ховд аймаг", en: "Khovd province" }, school: { mn: "Жаргалант сумын ЕБС-ийн 1-р сургууль", en: "Jargalant soum School No. 1" } },
+  { img: "assets/img/seminars/s03.jpg", place: { mn: "Говь-Алтай аймаг", en: "Govi-Altai province" }, school: { mn: "Эрдэнэ сумын В.Шаравын нэрэмжит ЕБС", en: "V. Sharav School, Erdene soum" } },
+  { img: "assets/img/seminars/s04.jpg", place: { mn: "Баян-Өлгий аймаг", en: "Bayan-Ölgii province" }, school: { mn: "ЕБ-ын 2-р сургууль", en: "School No. 2" } },
+  { img: "assets/img/seminars/s05.jpg", place: { mn: "Төв аймаг", en: "Töv province" }, school: { mn: "Батсүмбэр сумын ЕБС", en: "Batsümber soum school" } },
+  { img: "assets/img/seminars/s06.jpg", place: { mn: "Говь-Алтай аймаг", en: "Govi-Altai province" }, school: { mn: "Баян-Уул ЕБС", en: "Bayan-Uul school" } },
+  { img: "assets/img/seminars/s07.jpg", place: { mn: "Говь-Алтай аймаг", en: "Govi-Altai province" }, school: { mn: "ЕБ-ын 1-р сургууль", en: "School No. 1" } },
+  { img: "assets/img/seminars/s08.jpg", place: { mn: "Баянгол дүүрэг", en: "Bayangol district" }, school: { mn: "93-р сургууль", en: "School No. 93" } },
+  { img: "assets/img/seminars/s09.jpg", place: { mn: "Баянзүрх дүүрэг", en: "Bayanzürkh district" }, school: { mn: "33-р сургууль", en: "School No. 33" } },
+  { img: "assets/img/seminars/s10.jpg", place: { mn: "Сүхбаатар дүүрэг", en: "Sükhbaatar district" }, school: { mn: "6-р сургууль", en: "School No. 6" } },
+  { img: "assets/img/seminars/s11.jpg", place: { mn: "Хан-Уул дүүрэг", en: "Khan-Uul district" }, school: { mn: "114-р сургууль", en: "School No. 114" } },
+  { img: "assets/img/seminars/s12.jpg", place: { mn: "Налайх дүүрэг", en: "Nalaikh district" }, school: { mn: "119-р сургууль", en: "School No. 119" } },
+  { img: "assets/img/seminars/s13.jpg", place: { mn: "Баянгол дүүрэг", en: "Bayangol district" }, school: { mn: "Ганзам 20-р сургууль", en: "Ganzam School No. 20" } },
+  { img: "assets/img/seminars/s14.jpg", place: { mn: "Баянзүрх дүүрэг", en: "Bayanzürkh district" }, school: { mn: "44-р сургууль", en: "School No. 44" } },
+  { img: "assets/img/seminars/s15.jpg", place: { mn: "Налайх дүүрэг", en: "Nalaikh district" }, school: { mn: "Голомт сургууль", en: "Golomt School" } },
+  { img: "assets/img/seminars/s16.jpg", place: { mn: "Хан-Уул дүүрэг", en: "Khan-Uul district" }, school: { mn: "32-р сургууль", en: "School No. 32" } },
+  { img: "assets/img/seminars/s17.jpg", place: { mn: "Сонгинохайрхан дүүрэг", en: "Songinokhairkhan district" }, school: { mn: "Ирээдүй сургууль", en: "Ireedui School" } }
+];

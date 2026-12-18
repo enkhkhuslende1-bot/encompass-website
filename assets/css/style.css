@@ -557,6 +557,26 @@ details.schools summary{cursor:pointer;padding:18px 20px;font-weight:600;min-hei
 @media (max-width:720px){.foot-in{grid-template-columns:1fr}}
 
 
+/* Seminar photos under "Our work" */
+.gal-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:64px 0 20px}
+.gal-head h3{display:flex;align-items:center;gap:.3em;margin:0;font:700 clamp(24px,2.4vw,32px)/1 "Oswald",var(--sans);text-transform:uppercase;color:var(--head)}
+.gal-head h3::before{content:"";flex:none;width:.6em;height:.6em;background:var(--m-orange);border-radius:100% 0 0 0}
+.gal-head span{flex:none;white-space:nowrap;color:var(--muted);font-size:14.5px;font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.gph{margin:0;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-bottom:6px solid var(--m-orange);animation:gphin .45s ease both}
+.gph:nth-child(4n+2){border-bottom-color:var(--m-blue)}.gph:nth-child(4n+3){border-bottom-color:var(--m-red)}.gph:nth-child(4n){border-bottom-color:var(--m-navy)}
+.gph img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--soft);transition:transform .5s}
+.gph:hover img{transform:scale(1.05)}
+.gph figcaption{position:relative;display:grid;gap:3px;padding:12px 16px 14px;background:var(--card)}
+.gph b{font:600 17px/1.2 "Oswald",var(--sans);text-transform:uppercase;letter-spacing:.01em;color:var(--head)}
+.gph span{font-size:13.5px;line-height:1.35;color:var(--muted)}
+@keyframes gphin{from{opacity:0;transform:translateY(10px)}}
+.gal-more{text-align:center;margin-top:28px}
+.gal-more .btn-link{background:none;border:0;border-bottom:2px solid var(--m-orange);border-radius:0;cursor:pointer;color:var(--head);padding:0 0 3px}
+.gal-more .btn-link:hover{color:var(--m-orange)}
+@media (max-width:1000px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gph{border-radius:10px;border-bottom-width:4px}.gph figcaption{padding:9px 11px 11px}.gph b{font-size:14.5px}.gph span{font-size:12.5px}.gal-head{margin-top:48px}.gal-head h3{font-size:22px;white-space:nowrap}}
+
 /* ───────── Inner pages in the banner style ─────────
    Every tab opens with a strip of the banner's tiles; titles in condensed capitals with the orange quarter;
    cards carry a colour stripe in orange, blue, red or indigo; navy panels are flat indigo with corner shapes. */
