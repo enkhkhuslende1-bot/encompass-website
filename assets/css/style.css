@@ -115,7 +115,7 @@ section{padding:80px 0;position:relative}
 .intro.go .lg-red{--fx:-1400px;--fy:420px;--fr:-25deg;animation-delay:.3s}
 .intro.go .lg-green{--fx:1400px;--fy:-380px;--fr:30deg;animation-delay:.2s}
 .intro.go .lg-pink{--fx:1500px;--fy:-80px;--fr:35deg;animation-delay:.4s}
-.intro.go .lg-arrow{--fx:-1700px;--fy:-500px;--fr:-12deg;animation:flyin 1.7s cubic-bezier(.22,.7,.15,1) .85s forwards}
+.intro.go .lg-arrow{--fx:1700px;--fy:900px;--fr:12deg;animation:flyin 1.7s cubic-bezier(.22,.7,.15,1) .85s forwards}
 @keyframes fly{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}35%{opacity:1}to{opacity:1;transform:none}}
 @keyframes flyin{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.8)}30%{opacity:1}to{opacity:1;transform:none}}
 .intro.formed .intro-logo .logo-svg{animation:logopop .7s ease}
