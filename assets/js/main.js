@@ -453,4 +453,25 @@
     window.addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 120); });
     new MutationObserver(fit).observe(root, { attributes: true, attributeFilter: ["lang"] });
   })();
+
+  // Hero mosaic: the shapes take turns, one at a time, to turn a quarter about their own square
+  (function turnTiles() {
+    const hero = document.querySelector(".hero");
+    if (!hero) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let seen = true, queue = [];
+    const shapes = () => {
+      const art = [...hero.querySelectorAll(".hero-art")].find(a => a.getBoundingClientRect().width);
+      return art ? [...art.querySelectorAll(".r:not(.still)")] : [];
+    };
+    const turn = () => {
+      if (!seen || document.hidden || still.matches || root.classList.contains("intro-on")) return;
+      if (!queue.length) queue = shapes().sort(() => Math.random() - .5);
+      const el = queue.pop(); if (!el) return;
+      const a = (+el.dataset.a || 0) + (Math.random() < .5 ? 90 : -90);
+      el.dataset.a = a; el.style.transform = `rotate(${a}deg)`;
+    };
+    if ("IntersectionObserver" in window) new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(hero);
+    setTimeout(() => setInterval(turn, 1100), 1800);
+  })();
 }

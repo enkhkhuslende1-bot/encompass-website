@@ -27,7 +27,6 @@ window.EN = {
 
   "hero.eyebrow": "ENCOMPASS: Empowering Mongolia's youth through data &amp; policy",
   "hero.title": "Creating equal opportunities in education",
-  "hero.kicker": "21 provinces · 9 districts · since 2025",
   "hero.lead": "134 student leads in 21 provinces and 9 districts have reached 4,000+ students through 320+ free seminars.",
   "hero.cta1": "Take the youth survey",
   "hero.cta2": "Explore seminars",
@@ -57,7 +56,7 @@ window.EN = {
   "peek.ig": "Instagram feed",
   "peek.hof": "Hall of fame &amp; mentions",
 
-  "stat.1": "provinces &amp; districts united",
+  "stat.1": "provinces and districts reached (21 provinces, 9 districts)",
   "stat.2": "student leads",
   "stat.3": "seminars run",
   "stat.4": "students reached",
