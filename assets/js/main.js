@@ -93,18 +93,6 @@
     if (on && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = on.parentElement.offsetLeft - (ul.clientWidth - on.parentElement.offsetWidth) / 2;
   }
 
-  /* ───────────── Өдрийн урам ───────────── */
-  const Q = window.QUOTES || [];
-  const today = new Date();
-  const dayNo = Math.floor((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(2026, 0, 1)) / 864e5);
-  const start = Math.floor((Date.parse(window.QUOTES_START || "2026-01-01") ) / 864e5) - Math.floor(Date.UTC(2026, 0, 1) / 864e5);
-  let qi = (((dayNo - start) % Q.length) + Q.length) % Q.length;
-  function renderQuote() {
-    const q = Q[qi]; if (!q) return;
-    $("motd-q").innerHTML = esc(q[lang] || q.en).replace(/\*([^*]+)\*/g, "<em>$1</em>");
-    $("motd-by").textContent = q.by ? `— ${L(q.by)}` : "";
-  }
-  $("motd-next").addEventListener("click", () => { qi = (qi + 1) % Q.length; renderQuote(); });
 
   /* ───────────── Router ───────────── */
   const VIEWS = ["home", "about", "seminars", "opportunities", "path", "research", "team", "policy", "featured"];
@@ -153,9 +141,9 @@
     const gap = 26;
     function build() {
       const list = ARTS(), track = $("arts-track"); n = list.length; if (!track || !n) return;
-      const card = (a, k) => `<a class="art${a.img ? "" : " paper"}" href="${esc(a.url)}" target="_blank" rel="noopener"${k < n || k >= 2 * n ? ' tabindex="-1" aria-hidden="true"' : ""}${a.img ? ` style="background-image:url('${esc(a.img)}')"` : ""}>
-        ${a.img ? "" : `<span class="art-cover">${window.ENC_LOGO ? window.ENC_LOGO.svg(false) : ""}</span>`}
-        <span class="art-src glass">${esc(a.src)}</span><span class="art-body"><h3>${esc(L(a.h))}</h3><span class="art-cat glass">${esc(L(a.cat))}</span></span></a>`;
+      const card = (a, k) => `<a class="art${a.img ? "" : " art-paper"}" href="${esc(a.url)}" target="_blank" rel="noopener"${k < n || k >= 2 * n ? ' tabindex="-1" aria-hidden="true"' : ""}>
+        <span class="art-img"${a.img ? ` style="background-image:url('${esc(a.img)}')"` : ""}>${a.img ? "" : (window.ENC_LOGO ? window.ENC_LOGO.svg(false) : "")}<span class="art-src glass">${esc(a.src)}</span></span>
+        <span class="art-body"><h3>${esc(L(a.h))}</h3><span class="art-cat">${esc(L(a.cat))}</span></span></a>`;
       track.innerHTML = [0, 1, 2].map(r => list.map((a, i) => card(a, r * n + i)).join("")).join("");
       $("arts-dots").innerHTML = list.map((_, i) => `<i${i === 0 ? ' class="on"' : ""}></i>`).join("");
       if (!cur) cur = n + 1;
@@ -488,7 +476,7 @@
     else if (e.target.id === "pf-retry") { pfAI.key = ""; runAI(); }
   });
 
-  function renderAll() { renderNav(); renderQuote(); renderHome(); renderOpps(); renderTeam(); renderTiles(); renderSocial(); renderPath(); }
+  function renderAll() { renderNav(); renderHome(); renderOpps(); renderTeam(); renderTiles(); renderSocial(); renderPath(); }
 
   setTheme(root.dataset.theme === "dark" ? "dark" : "light");
   setLang(lang);
