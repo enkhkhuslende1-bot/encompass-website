@@ -27,7 +27,7 @@ window.EN = {
 
   "hero.eyebrow": "ENCOMPASS: Empowering Mongolia's youth through data &amp; policy",
   "hero.title": "Creating equal opportunities in education",
-  "hero.lead": "Since March 2025, 134 volunteer student leads in 21 provinces and 9 districts have run 320+ free seminars for 4,000+ students — on careers, AI and digital skills, and finding opportunities.",
+  "hero.lead": "134 student leads in 21 provinces and 9 districts have reached 4,000+ students through 320+ free seminars.",
   "hero.cta1": "Take the youth survey",
   "hero.cta2": "Explore seminars",
   "hero.paper": "Research paper",
