@@ -20,7 +20,13 @@
     if (window.ENC_LOGO) window.ENC_LOGO.paint();
     if (window.ENC_ARTS) window.ENC_ARTS.build();
   }
-  document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.setTheme)));
+  /* Theme and language changes cross-fade (View Transitions where the browser has them, a colour fade otherwise) */
+  function smooth(fn) {
+    if (reduced) return fn();
+    if (document.startViewTransition) return document.startViewTransition(fn);
+    root.classList.add("swap"); fn(); setTimeout(() => root.classList.remove("swap"), 520);
+  }
+  document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => { if (root.dataset.theme !== b.dataset.setTheme) smooth(() => setTheme(b.dataset.setTheme)); }));
 
   /* ───────────── Intro: the logo pieces fly in and join, then the page opens ───────────── */
   (function intro() {
@@ -51,7 +57,7 @@
     document.title = l === "en" ? "ENCOMPASS Youth Council" : "ENCOMPASS Залуучуудын Зөвлөл";
     renderAll();
   }
-  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }));
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { if (b.dataset.lang !== lang) smooth(() => setLang(b.dataset.lang)); }));
 
   /* ───────────── Nav (үндсэн нэр + нөгөө хэлээр жижиг) ───────────── */
   // top: shown in the header menu; the rest are reached from the footer and the page arrows
@@ -142,7 +148,7 @@
     const gap = 26;
     function build() {
       const list = ARTS(), track = $("arts-track"); n = list.length; if (!track || !n) return;
-      const card = (a, k) => `<a class="art${a.img ? "" : " art-paper"}" href="${esc(a.url)}" target="_blank" rel="noopener"${k < n || k >= 2 * n ? ' tabindex="-1" aria-hidden="true"' : ""}>
+      const card = (a, k) => `<a class="art${a.img ? "" : " art-paper"}" href="${esc(a.url)}" target="_blank" rel="noopener" data-lb="arts" data-i="${k % n}"${k < n || k >= 2 * n ? ' tabindex="-1" aria-hidden="true"' : ""}>
         <span class="art-img"${a.img ? ` style="background-image:url('${esc(a.img)}')"` : ""}>${a.img ? "" : (window.ENC_LOGO ? window.ENC_LOGO.svg(false) : "")}<span class="art-src glass">${esc(a.src)}</span></span>
         <span class="art-body"><h3>${esc(L(a.h))}</h3><span class="art-cat">${esc(L(a.cat))}</span></span></a>`;
       track.innerHTML = [0, 1, 2].map(r => list.map((a, i) => card(a, r * n + i)).join("")).join("");
@@ -176,29 +182,73 @@
     $("story").innerHTML = (window.STORY || []).map(s => `<li><b>${esc(L(s.when))}</b><p>${esc(L(s.p))}</p></li>`).join("");
     $("soon-grid").innerHTML = (window.SOON || []).map((s, i) => `<article class="soon-card"><span>${String(i + 4).padStart(2, "0")} · ${lang === "en" ? "Planned topic" : "Төлөвлөж буй сэдэв"}</span><h4>${esc(L(s.h))}</h4><p>${esc(L(s.p))}</p></article>`).join("");
   }
-  /* Seminar photos under "Our work": first 8, the button opens the rest */
-  let galOpen = false;
-  function renderGallery() {
+  /* Seminar photos under "Our work": eight at a time, the arrows turn the page; each photo sits in a banner-colour frame */
+  const GAL_N = 8, FRAMES = ["navy", "orange", "red", "blue"];
+  let galPage = 0;
+  function renderGallery(dir = 0) {
     const g = window.GALLERY || [], host = $("gal"); if (!host) return;
-    const en = lang === "en";
-    host.innerHTML = g.map((p, i) => `<figure class="gph"${!galOpen && i >= 8 ? " hidden" : ""}><img src="${p.img}" alt="${esc(L(p.place))}, ${esc(L(p.school))}" loading="lazy" decoding="async" width="476" height="297"><figcaption><b>${esc(L(p.place))}</b><span>${esc(L(p.school))}</span></figcaption></figure>`).join("");
-    $("gal-count").textContent = en ? `${g.length} schools` : `${g.length} сургууль`;
-    const b = $("gal-more"); b.hidden = g.length <= 8; b.setAttribute("aria-expanded", String(galOpen));
-    b.textContent = galOpen ? (en ? "Show fewer" : "Хураах") : (en ? `See all ${g.length} photos` : `Бүх ${g.length} зургийг харах`);
+    const pages = Math.max(1, Math.ceil(g.length / GAL_N));
+    galPage = (galPage + pages) % pages;
+    host.innerHTML = g.slice(galPage * GAL_N, galPage * GAL_N + GAL_N).map((p, k) => {
+      const i = galPage * GAL_N + k;
+      return `<button class="gph fr-${FRAMES[i % 4]}${dir ? (dir > 0 ? " in-r" : " in-l") : ""}" type="button" data-lb="gal" data-i="${i}" style="--d:${k * 40}ms">
+        <span class="gph-pic"><img src="${p.img}" alt="${esc(L(p.place))}, ${esc(L(p.school))}" loading="lazy" decoding="async" width="476" height="297"></span>
+        <span class="gph-cap"><b>${esc(L(p.place))}</b><span>${esc(L(p.school))}</span></span></button>`;
+    }).join("");
+    $("gal-pg").textContent = `${galPage + 1} / ${pages}`;
+    $("gal-prev").disabled = $("gal-next").disabled = pages < 2;
   }
-  document.addEventListener("click", e => {
-    if (e.target.id !== "gal-more") return;
-    galOpen = !galOpen; renderGallery();
-    if (!galOpen) $("gal").scrollIntoView({ block: "nearest", behavior: "smooth" });
-  });
+  $("gal-prev").addEventListener("click", () => { galPage--; renderGallery(-1); });
+  $("gal-next").addEventListener("click", () => { galPage++; renderGallery(1); });
+  (function () {
+    let x0 = null;
+    $("gal").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    $("gal").addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { galPage += dx < 0 ? 1 : -1; renderGallery(dx < 0 ? 1 : -1); } });
+  })();
+
+  /* Viewer: seminar photos and articles open large; ‹ › step through the same set */
+  const VIEW = {
+    gal: () => (window.GALLERY || []).map(p => {
+      const v = p.vol || [];
+      return { img: p.img, k: lang === "en" ? "Seminar" : "Семинар", h: L(p.place), s: L(p.school),
+        more: `<p class="lb-vol"><b>${lang === "en" ? "Volunteers who led it" : "Семинар заасан сайн дурынхан"}</b>${v.length ? esc(v.join(", ")) : `<span class="ph">${lang === "en" ? "Names coming soon" : "Нэрс удахгүй нэмэгдэнэ"}</span>`}</p>` };
+    }),
+    arts: () => ARTS().map(a => ({ img: a.img, k: L(a.cat), h: L(a.h), s: a.src, url: a.url })),
+    posts: () => (window.POSTS || []).map(a => ({ img: a.img, k: L(a.cat), h: L(a.h), s: "@policybystem", url: a.url }))
+  };
+  const viewer = (function () {
+    const dlg = $("lb"); let set = "", cur = 0, list = [];
+    function show() {
+      const it = list[cur]; if (!it) return;
+      $("lb-pic").innerHTML = it.img ? `<img src="${esc(it.img)}" alt="${esc(it.h)}">` : `<span class="lb-logo">${LOGO()}</span>`;
+      $("lb-pic").classList.toggle("paper", !it.img);
+      $("lb-k").textContent = it.k || ""; $("lb-h").textContent = it.h || ""; $("lb-s").textContent = it.s || "";
+      const link = it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${/instagram/.test(it.url) ? (lang === "en" ? "Open on Instagram" : "Instagram-аас үзэх") : /doi\.org/.test(it.url) ? (lang === "en" ? "Read the paper" : "Өгүүллийг унших") : (lang === "en" ? "Open the source" : "Эх сурвалжийг нээх")} ↗</a>` : "";
+      $("lb-more").innerHTML = (it.more || "") + link;
+      $("lb-n").textContent = `${cur + 1} / ${list.length}`;
+    }
+    function open(s, i) {
+      set = s; list = VIEW[s](); cur = i; show();
+      if (!dlg.open) dlg.showModal();
+    }
+    const step = d => { cur = (cur + d + list.length) % list.length; show(); };
+    $("lb-prev").addEventListener("click", () => step(-1));
+    $("lb-next").addEventListener("click", () => step(1));
+    $("lb-x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+    document.addEventListener("click", e => {
+      const el = e.target.closest("[data-lb]"); if (!el || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); open(el.dataset.lb, +el.dataset.i);
+    });
+    return { refresh: () => { if (dlg.open) { list = VIEW[set](); show(); } } };
+  })();
+
   function renderHome() {
     renderStory(); renderGallery(); window.ENC_ARTS.build(); placeTags();
     $("pillars").innerHTML = PILLARS.map(p => `<div class="pillar glass">${ICON[p.icon](p.c)}<h3>${esc(L(p.h))}</h3><p>${esc(L(p.p))}</p><a href="${p.href}">${esc(L(p.a))}</a></div>`).join("");
-    const total = AGENDA.reduce((s, a) => s + a.min, 0);
-    $("timeline").innerHTML = AGENDA.map(a => `<div style="width:${a.min / total * 100}%;background:${a.c}${/orange|blue/.test(a.c) ? ";color:#0d076e" : ""}">${a.min >= 40 ? esc(L(a.part)) : ""}</div>`).join("");
-    $("agenda").innerHTML = AGENDA.map(a => `<tr><td>${a.from}–${a.to}</td><td><span class="dot" style="background:${a.c}"></span>${esc(L(a.part))}</td><td>${esc(L(a.what))}</td></tr>`).join("");
     $("sems").innerHTML = SEMINARS.map(s => `<article class="sem glass" style="--c:${s.c}">
-      <div><div class="num">${s.n}</div><h3>${esc(L(s.h))}</h3><p class="meta">${s.time}</p><p>${esc(L(s.p))}</p>
+      <div><div class="num">${s.n}</div><h3>${esc(L(s.h))}</h3><p>${esc(L(s.p))}</p>
       <ul class="goals">${L(s.goals).map(g => `<li>${esc(g)}</li>`).join("")}</ul></div>
       <div class="acts">${s.acts.map(a => `<div class="act"><small>${esc(L(a.s))}</small><h4>${esc(L(a.h))}</h4><p>${esc(L(a.p))}</p></div>`).join("")}</div>
     </article>`).join("");
@@ -210,7 +260,7 @@
   const OPPS = window.OPPORTUNITIES || [], FIELDS = window.FIELDS || [];
   const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const PH = {
-    "Үргэлж нээлттэй": "Rolling", "Сар бүр": "Monthly", "Зун": "Summer", "Улирал бүр": "Every season", "Жил бүр": "Every year",
+    "Үргэлж нээлттэй": "Rolling", "2027 оны зун": "Summer 2027", "Хархорин, Өвөрхангай": "Kharkhorin, Övörkhangai", "Бүтэн цаг (21 хоног)": "Full-time (21 days)", "Сар бүр": "Monthly", "Зун": "Summer", "Улирал бүр": "Every season", "Жил бүр": "Every year",
     "Улаанбаатар": "Ulaanbaatar", "Танхим ба цахим": "In person & online", "Цахим": "Online", "Хаанаас ч": "Anywhere", "Хаана ч": "Anywhere",
     "АНУ": "USA", "Будапешт, Унгар": "Budapest, Hungary", "Улаанбаатар (олон улсад нээлттэй)": "Ulaanbaatar (open internationally)",
     "Үнэгүй": "Free", "Тодорхойгүй": "Not specified", "Ихэнхдээ сургууль даадаг": "Usually covered by school", "Тэтгэлэг авах боломжтой": "Scholarships available",
@@ -290,15 +340,13 @@
 
   /* ───────────── Research ───────────── */
   const S = window.SCHOOLS || [], byA = {};
-  S.forEach(s => { (byA[s.a] ||= { n: 0, list: [] }); byA[s.a].n += s.n; byA[s.a].list.push(s); });
+  S.forEach(s => { (byA[s.a] ||= { list: [] }).list.push(s); });
   const aName = a => lang === "en" ? (AIMAG_EN[a] || a) : a;
   function renderResearch() {
-    const areas = Object.entries(byA).sort((a, b) => b[1].n - a[1].n), max = areas[0] ? areas[0][1].n : 1;
-    $("bars").innerHTML = areas.map(([a, v]) => `<div class="bar"><span>${esc(aName(a))}</span><div class="track"><div class="fill" style="width:${Math.max(v.n / max * 100, .6)}%"></div></div><span class="n">${fmt(v.n)}</span></div>`).join("");
     $("sch").innerHTML = Object.entries(byA).sort((a, b) => aName(a[0]).localeCompare(aName(b[0]), lang)).map(([a, v]) =>
-      `<div><h4>${esc(aName(a))}</h4>${v.list.slice().sort((x, y) => y.n - x.n).map(s => `<p><span>${esc(s.s)}</span><span>${s.n}</span></p>`).join("")}</div>`).join("");
+      `<div><h4>${esc(aName(a))}</h4>${v.list.slice().sort((x, y) => x.s.localeCompare(y.s, "mn", { numeric: true })).map(s => `<p>${esc(s.s)}</p>`).join("")}</div>`).join("");
   }
-  const nums = { schools: S.length, students: S.reduce((t, s) => t + s.n, 0), opps: OPPS.length };
+  const nums = { schools: S.length, opps: OPPS.length };
   document.querySelectorAll("[data-n]").forEach(el => { if (nums[el.dataset.n]) el.textContent = fmt(nums[el.dataset.n]); });
 
   /* ───────────── Team ───────────── */
@@ -307,9 +355,9 @@
       const name = L(m.name), empty = !name && !m.photo;
       return `<article class="member glass${empty ? " empty-slot" : ""}">
         <div class="ph">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(name)}">` : `<span class="ghost">${LOGO()}</span>`}</div>
-        <h3>${esc(name || (m.photo ? L(m.role) : ui("member")))}</h3>${name || !m.photo ? `<p class="role">${esc(L(m.role) || ui("soon"))}</p>` : ""}
+        <div class="m-txt"><h3>${esc(name || (m.photo ? L(m.role) : ui("member")))}</h3>${name || !m.photo ? `<p class="role">${esc(L(m.role) || ui("soon"))}</p>` : ""}
         ${m.bio && L(m.bio) ? `<p class="bio">${esc(L(m.bio))}</p>` : ""}
-        ${L(m.quote) ? `<p>“${esc(L(m.quote))}”</p>` : ""}</article>`;
+        ${L(m.quote) ? `<p>“${esc(L(m.quote))}”</p>` : ""}</div></article>`;
     }).join("");
   }
 
@@ -326,6 +374,7 @@
   }
   function renderTiles() {
     $("posts").innerHTML = (window.POSTS || []).map(p => tileHTML({ ...p, pill: "Instagram" })).join("");
+    [...$("posts").children].forEach((el, i) => { el.dataset.lb = "posts"; el.dataset.i = i; });
     $("mentions").innerHTML = (window.MENTIONS || []).map(tileHTML).join("");
     $("links").innerHTML = (window.LINKS || []).map(tileHTML).join("");
   }
@@ -347,7 +396,7 @@
   const stars = id => {
     const r = R ? R.get(id) : { avg: 0, n: 0, mine: 0 }, pf = ui("pf");
     const btns = [1, 2, 3, 4, 5].map(v => `<button type="button" class="${v <= r.mine ? "on" : ""}" data-rate="${esc(id)}" data-v="${v}" aria-label="${esc(pf.star(v))}" aria-pressed="${v === r.mine}">★</button>`).join("");
-    return `<div class="rate" data-rid="${esc(id)}"><span class="rate-btns" role="group" aria-label="${esc(pf.rate)}">${btns}</span><span class="rate-avg">${r.n ? `${r.avg.toFixed(1)} · ${esc(pf.rated(r.n))}` : esc(pf.noRate)}</span></div>`;
+    return `<div class="rate" data-rid="${esc(id)}"><span class="rate-btns" role="group" aria-label="${esc(pf.rate)}">${btns}</span>${r.n ? `<span class="rate-avg">${r.avg.toFixed(1)} · ${esc(pf.rated(r.n))}</span>` : ""}</div>`;
   };
   function pfItem(kind, x) {
     const id = kind + "-" + slug(kind === "e" ? x.name : kind === "b" ? x.t : x.n);
@@ -384,7 +433,7 @@
     const pf = ui("pf");
     if (pfAI.st === "idle") { el.innerHTML = ""; return; }
     if (pfAI.st === "loading") { el.innerHTML = `<div class="pf-ai-head"><h3>${esc(pf.aiTitle)}</h3></div><p class="pf-loading"><span class="spin" aria-hidden="true"></span>${esc(pf.loading)}</p>`; return; }
-    if (pfAI.st === "fail" || !pfAI.data) { el.innerHTML = `<div class="pf-ai-head"><h3>${esc(pf.aiTitle)}</h3></div><p class="pf-loading">${esc(pf.aiFail)} <button type="button" class="linkish" id="pf-retry">${esc(pf.retry)}</button></p>`; return; }
+    if (pfAI.st === "fail" || !pfAI.data) { el.innerHTML = ""; return; }
     const d = pfAI.data, col = (h, list, kind) => list.length ? `<section class="pf-col glass"><h3>${esc(h)}</h3><ul>${list.map(x => pfLine(kind, x)).join("")}</ul></section>` : "";
     el.innerHTML = `<div class="pf-ai-head"><h3>${esc(pf.aiTitle)}${d.field ? ` · <span>${esc(d.field)}</span>` : ""}</h3></div>
       <div class="pf-cols">${col(pf.books, d.books, "b")}${col(pf.papers, d.papers, "p")}${col(pf.resources, d.resources, "c")}</div>
@@ -411,19 +460,20 @@
     if (!p) curated = `<p class="pf-none">${esc(pf.none)}</p><div class="pf-paths">${PATHS.map(x => `<button type="button" class="chip" data-path="${x.id}">${x.icon} ${esc(L(x.name))}</button>`).join("")}</div>`;
     else {
       const ecs = p.ecs.map(n => OPPS.find(o => o.name === n)).filter(Boolean);
-      const loc = /mongol|монгол/i.test(pfQuery);
-      const courses = loc ? [...p.courses.filter(c => c.mn), ...p.courses.filter(c => !c.mn)] : p.courses;
+      /* Mongolian universities, offices and programmes first, then the rest */
+      const allC = [...p.courses, ...PC.courses.filter(c => !p.courses.some(x => x.n === c.n))];
+      const courses = [...allC.filter(c => c.mn), ...allC.filter(c => !c.mn)];
       const col = (h, items) => `<section class="pf-col glass"><h3>${esc(h)}</h3><ul>${items.join("")}</ul></section>`;
       head = `<div class="pf-head"><span class="pf-icon" aria-hidden="true">${p.icon}</span><div><small>${esc(pf.match)}${pfQuery ? " · " + esc(pf.search(pfQuery)) : ""}</small><h3>${esc(L(p.name))}</h3><p>${esc(L(p.why))}</p></div></div>`;
-      curated = `<div class="pf-ai-head pf-cur-head"><h3>${esc(pf.curTitle)}</h3><small>${esc(pf.curLead)}</small></div>
+      curated = `<div class="pf-ai-head pf-cur-head"><h3>${esc(pf.curTitle)}</h3><small>${esc(pf.curLead)}</small><a class="pf-opps" href="#opportunities">${esc(pf.open)} →</a></div>
       <div class="pf-cols">
         ${col(pf.ecs, ecs.map(o => pfItem("e", o)))}
         ${col(pf.books, [...p.books.map(b => pfItem("b", b)), ...PC.books.filter(b => !p.books.some(x => x.t === b.t)).map(b => pfItem("b", b))])}
-        ${col(pf.courses, [...courses.map(c => pfItem("c", c)), ...PC.courses.filter(c => !p.courses.some(x => x.n === c.n)).map(c => pfItem("c", c))])}
+        ${col(pf.courses, courses.map(c => pfItem("c", c)))}
       </div>
       ${more.length ? `<p class="pf-also">${esc(pf.also)} ${more.map(m => `<button type="button" class="chip" data-path="${m.id}">${m.icon} ${esc(L(m.name))}</button>`).join(" ")}</p>` : ""}`;
     }
-    out.innerHTML = head + `<div id="pf-ai" class="pf-ai"></div><div class="pf-cur">` + curated + `</div>
+    out.innerHTML = head + `<div class="pf-cur">` + curated + `</div><div id="pf-ai" class="pf-ai"></div>
       <section class="pf-vis" id="pf-vis">
         <div class="pf-ai-head"><h3>${esc(pf.visTitle)}${p ? ` · <span>${esc(L(p.name))}</span>` : ""}</h3><small>${esc(pf.visLead)}</small></div>
         <div id="pf-vis-list"></div>
@@ -437,8 +487,7 @@
             <div class="wide pf-add-row"><button class="btn small" type="submit">${esc(pf.f.send)}</button><span id="pf-add-msg" role="status"></span></div>
           </form>
         </details>
-      </section>
-      <p class="pf-more"><a class="btn ghost small" href="#opportunities">${esc(pf.open)} →</a></p>`;
+      </section>`;
     renderAI(); renderVisitors(); runAI();
   }
   function refreshStars() {
@@ -468,7 +517,7 @@
     else if (e.target.id === "pf-retry") { pfAI.key = ""; runAI(); }
   });
 
-  function renderAll() { renderNav(); renderHome(); renderOpps(); renderTeam(); renderTiles(); renderSocial(); renderPath(); }
+  function renderAll() { renderNav(); renderHome(); renderOpps(); renderTeam(); renderTiles(); renderSocial(); renderPath(); viewer.refresh(); }
 
   setTheme(root.dataset.theme === "dark" ? "dark" : "light");
   setLang(lang);

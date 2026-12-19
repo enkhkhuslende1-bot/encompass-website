@@ -58,3 +58,15 @@ The Wishing Well (daily readings, streaks, email reminders) was taken off the si
 ## Нийтлэх / Publishing
 GitHub Pages: repo → Settings → Pages → `main` branch, `/ (root)`.
 Free GitHub accounts can only use Pages on a **public** repository.
+
+## Seminar photos and volunteer names
+
+The home page gallery reads `window.GALLERY` in `assets/js/data.js`. Each photo has a `vol` list for the volunteers
+who led the seminar at that school, e.g. `vol: ["Б. Болд", "Д. Сараа"]`. While a list is empty, the photo viewer
+shows "Нэрс удахгүй нэмэгдэнэ" (names coming soon).
+
+## Search engines
+
+`robots.txt` and `sitemap.xml` point Google to https://encompassmongolia.com/. To get the site indexed, add the
+domain in Google Search Console (https://search.google.com/search-console), verify it with the DNS record it gives
+you (at the domain registrar), then submit `https://encompassmongolia.com/sitemap.xml`.

@@ -31,30 +31,20 @@ window.PILLARS = [
     a: { mn: "Боломж хайх →", en: "Find an opportunity →" }, href: "#opportunities" }
 ];
 
-// Семинарын хуваарь (минутаар)
-window.AGENDA = [
-  { from: "0:00", to: "0:10", min: 10, c: "var(--m-navy)", part: { mn: "Нээлт", en: "Opening" }, what: { mn: "ENCOMPASS сургалтын танилцуулга", en: "Introduction to ENCOMPASS" } },
-  { from: "0:10", to: "0:50", min: 40, c: "var(--m-orange)", part: { mn: "Семинар 1", en: "Seminar 1" }, what: { mn: "Мэргэжлийн чиг баримжаа", en: "Career orientation" } },
-  { from: "0:50", to: "1:40", min: 50, c: "var(--m-blue)", part: { mn: "Семинар 2", en: "Seminar 2" }, what: { mn: "Дижитал ур чадвар ба AI", en: "Digital skills & AI" } },
-  { from: "1:40", to: "2:20", min: 40, c: "var(--m-red)", part: { mn: "Семинар 3", en: "Seminar 3" }, what: { mn: "Нөөц боломж ашиглах", en: "Finding & using resources" } },
-  { from: "2:20", to: "2:30", min: 10, c: "var(--m-navy)", part: { mn: "Завсарлага", en: "Break" }, what: { mn: "Мэндчилгээ бичлэг, судалгаа бөглөх заавар", en: "Greeting video, survey instructions" } },
-  { from: "2:30", to: "2:50", min: 20, c: "var(--m-orange)", part: { mn: "Судалгаа", en: "Survey" }, what: { mn: "Цахим системээр судалгааны асуулга бөглөх", en: "Students complete the online survey" } },
-  { from: "2:50", to: "3:00", min: 10, c: "var(--m-navy)", part: { mn: "Хаалт", en: "Closing" }, what: { mn: "Дүгнэлт, дурсгалын зураг", en: "Wrap-up and group photo" } }
-];
-
+// Гурван семинар
 window.SEMINARS = [
-  { n: "01", c: "var(--m-orange)", time: "0:10–0:50",
+  { n: "01", c: "var(--m-orange)",
     h: { mn: "Мэргэжлийн чиг баримжаа", en: "Career orientation" },
     p: { mn: "Өөрийн үнэт зүйлс, хүсэл эрмэлзэл, давуу талаа тодорхойлж, \"амжилт\" гэж юу болохыг өөрийн хэлээр тодорхойлно.", en: "Students identify their values, ambitions and strengths, and define \"success\" in their own words." },
     goals: { mn: ["Амжилтыг өөрийн хэлээр тодорхойлох", "Үнэт зүйлсээ таньж мэдэх", "Хэвшмэл бус амьдралын замналуудыг судлах", "Цаашдын нэг тодорхой алхам тодорхойлох"],
              en: ["Define success in their own words", "Get to know their own values", "Explore unconventional life paths", "Name one concrete next step"] },
     acts: [
-      { s: { mn: "~5 мин", en: "~5 min" }, h: { mn: "\"Амжилт гэж юу вэ?\" — Нэргүй хуудас", en: "\"What is success?\" — anonymous cards" }, p: { mn: "Амжилтын тухай өөрийн тодорхойлолтыг нэргүйгээр бичиж, бүгдийнхийг нийтэд харуулна.", en: "Everyone writes their own definition of success anonymously; all answers are shown to the room." } },
-      { s: { mn: "~15 мин", en: "~15 min" }, h: { mn: "Үнэт зүйлсийн картууд", en: "Value cards" }, p: { mn: "~20 картыг \"Маш чухал / Дунд зэрэг / Тийм ч чухал биш\" гэж ангилж, эцэст нь 5-ыг сонгоно.", en: "Sort ~20 cards into \"very / somewhat / not very important\", then pick a final five." } },
-      { s: { mn: "~10 мин", en: "~10 min" }, h: { mn: "\"Хэн ч хэлээгүй, гэтэл хийдэг зүйлс\"", en: "\"Things I do that no one asked me to\"" }, p: { mn: "Шаардлагагүй ч өөрөө хийдэг зүйлээ 3 минут бичиж, хосоороо хуваалцана.", en: "Three minutes of solo writing about what you do without being asked, then share in pairs." } },
+      { s: { mn: "Дасгал", en: "Exercise" }, h: { mn: "\"Амжилт гэж юу вэ?\" — Нэргүй хуудас", en: "\"What is success?\" — anonymous cards" }, p: { mn: "Амжилтын тухай өөрийн тодорхойлолтыг нэргүйгээр бичиж, бүгдийнхийг нийтэд харуулна.", en: "Everyone writes their own definition of success anonymously; all answers are shown to the room." } },
+      { s: { mn: "Дасгал", en: "Exercise" }, h: { mn: "Үнэт зүйлсийн картууд", en: "Value cards" }, p: { mn: "~20 картыг \"Маш чухал / Дунд зэрэг / Тийм ч чухал биш\" гэж ангилж, эцэст нь 5-ыг сонгоно.", en: "Sort ~20 cards into \"very / somewhat / not very important\", then pick a final five." } },
+      { s: { mn: "Дасгал", en: "Exercise" }, h: { mn: "\"Хэн ч хэлээгүй, гэтэл хийдэг зүйлс\"", en: "\"Things I do that no one asked me to\"" }, p: { mn: "Шаардлагагүй ч өөрөө хийдэг зүйлээ 3 минут бичиж, хосоороо хуваалцана.", en: "Three minutes of solo writing about what you do without being asked, then share in pairs." } },
       { s: { mn: "Хэлэлцүүлэг", en: "Discussion" }, h: { mn: "\"Хоёр зам\" — Дүрд тоглох", en: "\"Two paths\" — role play" }, p: { mn: "Нэг дүрийн хоёр өөр, аль аль нь бодитой замналыг бүлгээр хэлэлцэж, үнэт зүйлстэй нь харьцуулна.", en: "Small groups discuss two different but equally real paths for one character and compare them with their values." } }
     ] },
-  { n: "02", c: "var(--m-blue)", time: "0:50–1:40",
+  { n: "02", c: "var(--m-blue)",
     h: { mn: "Дижитал ур чадвар ба AI", en: "Digital skills & AI" },
     p: { mn: "AI яаж ажилладаг, хэзээ хэрэглэх, хэзээ хэрэглэхгүй байх, хүний харилцааны давуу тал болон технологийн нөлөөг ойлгоно.", en: "How AI works, when to use it and when not to, the strengths of human connection, and technology's impact." },
     goals: { mn: ["AI яаж бүтдэгийг ойлгох — шидтэй биш", "AI-н байгаль орчин, нийгмийн зардлыг мэдэх", "AI-аар бүтээсэн агуулгыг таних", "Хүний харилцааны давуу талыг ухамсарлах"],
@@ -65,7 +55,7 @@ window.SEMINARS = [
       { s: { mn: "Тоглоом", en: "Game" }, h: { mn: "\"AI мөн үү?\"", en: "\"Is it AI?\"" }, p: { mn: "AI болон хүний бүтээсэн зураг, текстийг ялгана: хэт жигд бичвэр, хуурамч гар, ерөнхийлсөн мэдрэмж.", en: "Tell AI and human images and texts apart: too-smooth writing, odd hands, generic feeling." } },
       { s: { mn: "Дадлага", en: "Practice" }, h: { mn: "Муу prompt → Сайн prompt", en: "Bad prompt → good prompt" }, p: { mn: "Ерөнхий асуултыг нарийн, нөхцөл байдлаа тодорхой хэлсэн prompt болгож бичнэ.", en: "Turn a vague question into a specific prompt that clearly states your own situation." } }
     ] },
-  { n: "03", c: "var(--m-red)", time: "1:40–2:20",
+  { n: "03", c: "var(--m-red)",
     h: { mn: "Нөөц олох, ашиглах", en: "Finding & using resources" },
     p: { mn: "Жинхэнэ амжилттай сурагчдын туршлагаар суралцаж, өөрийн нөхцөлд тохирсон боломжуудыг тодорхойлно.", en: "Learn from real students' journeys and identify opportunities that fit your own situation." },
     goals: { mn: ["Жинхэнэ амжилтын кейс судалгаатай ажиллах", "\"Боломж байхгүй\" биш — \"мэдэхгүй\" байсныг ухамсарлах", "Өөрийн нөхцөлд тохирсон нөөцийг тодорхойлох", "Нэг нөөцийг долоо хоногт судлах амлалт өгөх"],
@@ -186,23 +176,24 @@ window.LINKS = [
     h: { mn: "ENCOMPASS Залуучуудын Зөвлөл", en: "ENCOMPASS Youth Council" } }
 ];
 
-/* Seminar photos from @encompass_youth_council posts (photo part only), shown under "Our work" */
+/* Seminar photos from @encompass_youth_council posts (photo part only), shown under "Our work".
+   vol: names of the volunteers who led the seminar at that school, e.g. vol: ["Б. Болд", "Д. Сараа"] (empty → "names coming soon") */
 window.GALLERY = [
-  { img: "assets/img/seminars/s01.jpg", place: { mn: "Увс аймаг", en: "Uvs province" }, school: { mn: "Тэс сумын ЕБС", en: "Tes soum school" } },
-  { img: "assets/img/seminars/s02.jpg", place: { mn: "Ховд аймаг", en: "Khovd province" }, school: { mn: "Жаргалант сумын ЕБС-ийн 1-р сургууль", en: "Jargalant soum School No. 1" } },
-  { img: "assets/img/seminars/s03.jpg", place: { mn: "Говь-Алтай аймаг", en: "Govi-Altai province" }, school: { mn: "Эрдэнэ сумын В.Шаравын нэрэмжит ЕБС", en: "V. Sharav School, Erdene soum" } },
-  { img: "assets/img/seminars/s04.jpg", place: { mn: "Баян-Өлгий аймаг", en: "Bayan-Ölgii province" }, school: { mn: "ЕБ-ын 2-р сургууль", en: "School No. 2" } },
-  { img: "assets/img/seminars/s05.jpg", place: { mn: "Төв аймаг", en: "Töv province" }, school: { mn: "Батсүмбэр сумын ЕБС", en: "Batsümber soum school" } },
-  { img: "assets/img/seminars/s06.jpg", place: { mn: "Говь-Алтай аймаг", en: "Govi-Altai province" }, school: { mn: "Баян-Уул ЕБС", en: "Bayan-Uul school" } },
-  { img: "assets/img/seminars/s07.jpg", place: { mn: "Говь-Алтай аймаг", en: "Govi-Altai province" }, school: { mn: "ЕБ-ын 1-р сургууль", en: "School No. 1" } },
-  { img: "assets/img/seminars/s08.jpg", place: { mn: "Баянгол дүүрэг", en: "Bayangol district" }, school: { mn: "93-р сургууль", en: "School No. 93" } },
-  { img: "assets/img/seminars/s09.jpg", place: { mn: "Баянзүрх дүүрэг", en: "Bayanzürkh district" }, school: { mn: "33-р сургууль", en: "School No. 33" } },
-  { img: "assets/img/seminars/s10.jpg", place: { mn: "Сүхбаатар дүүрэг", en: "Sükhbaatar district" }, school: { mn: "6-р сургууль", en: "School No. 6" } },
-  { img: "assets/img/seminars/s11.jpg", place: { mn: "Хан-Уул дүүрэг", en: "Khan-Uul district" }, school: { mn: "114-р сургууль", en: "School No. 114" } },
-  { img: "assets/img/seminars/s12.jpg", place: { mn: "Налайх дүүрэг", en: "Nalaikh district" }, school: { mn: "119-р сургууль", en: "School No. 119" } },
-  { img: "assets/img/seminars/s13.jpg", place: { mn: "Баянгол дүүрэг", en: "Bayangol district" }, school: { mn: "Ганзам 20-р сургууль", en: "Ganzam School No. 20" } },
-  { img: "assets/img/seminars/s14.jpg", place: { mn: "Баянзүрх дүүрэг", en: "Bayanzürkh district" }, school: { mn: "44-р сургууль", en: "School No. 44" } },
-  { img: "assets/img/seminars/s15.jpg", place: { mn: "Налайх дүүрэг", en: "Nalaikh district" }, school: { mn: "Голомт сургууль", en: "Golomt School" } },
-  { img: "assets/img/seminars/s16.jpg", place: { mn: "Хан-Уул дүүрэг", en: "Khan-Uul district" }, school: { mn: "32-р сургууль", en: "School No. 32" } },
-  { img: "assets/img/seminars/s17.jpg", place: { mn: "Сонгинохайрхан дүүрэг", en: "Songinokhairkhan district" }, school: { mn: "Ирээдүй сургууль", en: "Ireedui School" } }
+  { img: "assets/img/seminars/s01.jpg", place: { mn: "Увс аймаг", en: "Uvs province" }, school: { mn: "Тэс сумын ЕБС", en: "Tes soum school" }, vol: [] },
+  { img: "assets/img/seminars/s02.jpg", place: { mn: "Ховд аймаг", en: "Khovd province" }, school: { mn: "Жаргалант сумын ЕБС-ийн 1-р сургууль", en: "Jargalant soum School No. 1" }, vol: [] },
+  { img: "assets/img/seminars/s03.jpg", place: { mn: "Говь-Алтай аймаг", en: "Govi-Altai province" }, school: { mn: "Эрдэнэ сумын В.Шаравын нэрэмжит ЕБС", en: "V. Sharav School, Erdene soum" }, vol: [] },
+  { img: "assets/img/seminars/s04.jpg", place: { mn: "Баян-Өлгий аймаг", en: "Bayan-Ölgii province" }, school: { mn: "ЕБ-ын 2-р сургууль", en: "School No. 2" }, vol: [] },
+  { img: "assets/img/seminars/s05.jpg", place: { mn: "Төв аймаг", en: "Töv province" }, school: { mn: "Батсүмбэр сумын ЕБС", en: "Batsümber soum school" }, vol: [] },
+  { img: "assets/img/seminars/s06.jpg", place: { mn: "Говь-Алтай аймаг", en: "Govi-Altai province" }, school: { mn: "Баян-Уул ЕБС", en: "Bayan-Uul school" }, vol: [] },
+  { img: "assets/img/seminars/s07.jpg", place: { mn: "Говь-Алтай аймаг", en: "Govi-Altai province" }, school: { mn: "ЕБ-ын 1-р сургууль", en: "School No. 1" }, vol: [] },
+  { img: "assets/img/seminars/s08.jpg", place: { mn: "Баянгол дүүрэг", en: "Bayangol district" }, school: { mn: "93-р сургууль", en: "School No. 93" }, vol: [] },
+  { img: "assets/img/seminars/s09.jpg", place: { mn: "Баянзүрх дүүрэг", en: "Bayanzürkh district" }, school: { mn: "33-р сургууль", en: "School No. 33" }, vol: [] },
+  { img: "assets/img/seminars/s10.jpg", place: { mn: "Сүхбаатар дүүрэг", en: "Sükhbaatar district" }, school: { mn: "6-р сургууль", en: "School No. 6" }, vol: [] },
+  { img: "assets/img/seminars/s11.jpg", place: { mn: "Хан-Уул дүүрэг", en: "Khan-Uul district" }, school: { mn: "114-р сургууль", en: "School No. 114" }, vol: [] },
+  { img: "assets/img/seminars/s12.jpg", place: { mn: "Налайх дүүрэг", en: "Nalaikh district" }, school: { mn: "119-р сургууль", en: "School No. 119" }, vol: [] },
+  { img: "assets/img/seminars/s13.jpg", place: { mn: "Баянгол дүүрэг", en: "Bayangol district" }, school: { mn: "Ганзам 20-р сургууль", en: "Ganzam School No. 20" }, vol: [] },
+  { img: "assets/img/seminars/s14.jpg", place: { mn: "Баянзүрх дүүрэг", en: "Bayanzürkh district" }, school: { mn: "44-р сургууль", en: "School No. 44" }, vol: [] },
+  { img: "assets/img/seminars/s15.jpg", place: { mn: "Налайх дүүрэг", en: "Nalaikh district" }, school: { mn: "Голомт сургууль", en: "Golomt School" }, vol: [] },
+  { img: "assets/img/seminars/s16.jpg", place: { mn: "Хан-Уул дүүрэг", en: "Khan-Uul district" }, school: { mn: "32-р сургууль", en: "School No. 32" }, vol: [] },
+  { img: "assets/img/seminars/s17.jpg", place: { mn: "Сонгинохайрхан дүүрэг", en: "Songinokhairkhan district" }, school: { mn: "Ирээдүй сургууль", en: "Ireedui School" }, vol: [] }
 ];

@@ -26,7 +26,7 @@ Rules:
 - Only real items that exist. If you are not sure something is real, leave it out.
 - Papers: real, readable for a motivated teenager, ideally open access; "url" must be an https DOI link (https://doi.org/...) or the paper's https page.
 - Resources: courses, academies, programmes, competitions or communities a student in Mongolia can actually join (online or in Mongolia); "url" must be https.
-- Prefer things about or available in Mongolia when relevant.
+- Put Mongolia first: Mongolian universities, government offices, programmes, competitions, clubs and Mongolian-language materials that really exist, then international ones a student in Mongolia can use online.
 - "field" and every "why" (one short sentence) are written in ${L}. Keep titles and names in their original language.`;
     const v = await sample.json(prompt, { webSearch: web, modelTier: "default", signal });
     return { src: web ? "ai-web" : "ai", ...clean(v) };
